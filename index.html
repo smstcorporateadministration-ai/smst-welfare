@@ -363,7 +363,7 @@
               <div class="col-12"><div class="form-floating"><input class="form-control" id="c-project" placeholder="." required><label>ชื่อโครงการ / กิจกรรม</label></div></div>
               <div class="col-12"><div class="form-floating"><input class="form-control" id="c-product" placeholder="." required><label>สินค้าที่ต้องการผลิตและจัดจำหน่าย</label></div></div>
               <div class="col-12"><div class="form-floating"><textarea class="form-control" id="c-details" placeholder="." style="height:120px"></textarea><label>รายละเอียดเพิ่มเติม / สิ่งที่ต้องการปรึกษา</label></div></div>
-              <div class="col-12"><label class="form-label small text-muted">แนบรูปภาพหรือตัวอย่าง Reference (ไม่บังคับ)</label><input type="file" class="form-control" id="c-file" accept="image/*,application/pdf"></div>
+              <div class="col-12"><label class="form-label small text-muted">แนบรูปภาพหรือตัวอย่าง Reference (ไม่บังคับ ไฟล์จะส่งไปกับอีเมลถึงฝ่ายการผลิตและการตลาด)</label><input type="file" class="form-control" id="c-file" accept="image/*,application/pdf"></div>
             </div>
             <div class="text-center mt-4"><button type="submit" class="btn btn-primary px-5 py-2 rounded-pill shadow-sm w-100" id="c-btn">ส่งคำขอปรึกษา</button></div>
           </form>
@@ -837,7 +837,7 @@
                 <div><div class="fw-bold">${esc(o.FormName)}</div><small class="text-muted">${esc(o.ID)} · ${esc(o.Project)} · ใช้งาน ${esc(o.UseDate)}</small></div>
                 <div class="text-end">${fBadge(o.Status)}<br><small class="text-muted">${esc(o.Tag)}${o.Reviewer ? ' · ผู้ตรวจ: ' + esc(o.Reviewer) : ''}</small></div>
               </div>
-              ${o.Status === 'ต้องแก้ไขเพิ่มเติม' ? `<div class="alert alert-danger small mt-3 mb-2" style="white-space:pre-line"><strong>สิ่งที่ต้องแก้ไข:</strong>\n${esc(o.FeedbackText)}${o.FeedbackFile ? `\n<a href="${esc(o.FeedbackFile)}" target="_blank" rel="noopener">ดูไฟล์ฟีดแบค</a>` : ''}</div>
+              ${o.Status === 'ต้องแก้ไขเพิ่มเติม' ? `<div class="alert alert-danger small mt-3 mb-2" style="white-space:pre-line"><strong>สิ่งที่ต้องแก้ไข:</strong>\n${esc(o.FeedbackText)}${o.FeedbackFile ? '\n(มีไฟล์แนบ ส่งให้ทางอีเมลแล้ว)' : ''}</div>
                 <button class="btn btn-sm btn-primary rounded-pill" onclick="resubmitForm('${esc(o.ID)}')">แก้ไขเรียบร้อยแล้ว / Resubmit for Review</button>` : ''}
             </div>`).join('') : '<div class="text-center py-4 text-muted small">ไม่พบคำขอของอีเมลนี้</div>';
           try { localStorage.setItem('smstEmail', em); } catch (e) {}
