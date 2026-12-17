@@ -11,12 +11,11 @@
     <!-- JS Libraries -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
-    <script src="config.js"></script>
 
-    <!-- ⚠️ แก้ API_URL เป็น URL /exec ของ Apps Script ที่ Deploy แล้ว -->
+    <!-- URL /exec ของ Apps Script ที่ Deploy แล้ว -->
     <script>
-      /* API_URL มาจากไฟล์ config.js */
-      window.ADMIN_KEY = 'https://script.google.com/macros/s/AKfycbyS8VKeZ9-H0uShq0BiPg_XpQDkuCPjczXrcthh40u6rlwstkUAEeJlLykZlClsORdvMQ/exec';
+      const API_URL = 'https://script.google.com/macros/s/AKfycbyS8VKeZ9-H0uShq0BiPg_XpQDkuCPjczXrcthh40u6rlwstkUAEeJlLykZlClsORdvMQ/exec';
+      window.ADMIN_KEY = '';
 
       // เลียนแบบ google.script.run เดิม เพื่อไม่ต้องแก้โค้ดที่เรียกใช้ทีละจุด
       function makeRunner() {
@@ -30,13 +29,21 @@
               const args = Array.prototype.slice.call(arguments);
               fetch(API_URL, {
                 method: 'POST',
+                redirect: 'follow',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({ fn: name, args: args, key: window.ADMIN_KEY })
               })
-              .then(function (r) { return r.json(); })
-              .then(function (j) {
+              .then(function (r) { return r.text(); })
+              .then(function (txt) {
+                let j;
+                try {
+                  j = JSON.parse(txt);
+                } catch (err) {
+                  throw new Error('เซิร์ฟเวอร์ตอบกลับไม่ถูกต้อง (ตรวจสอบสิทธิ์ Anyone หรือการ Deploy ใน Apps Script)');
+                }
                 if (j.ok) ok(j.data); else fail(new Error(j.error || 'เกิดข้อผิดพลาด'));
-              }, function (e) { fail(e); });
+              })
+              .catch(function (e) { fail(e); });
             };
           }
         });
@@ -208,7 +215,7 @@
         .tracking-item { flex-direction: column; align-items: flex-start; gap: 12px; }
         .tracking-item > div:last-child { width: 100%; justify-content: space-between; }
       }
-          .svc-card{background:#fff;border-radius:16px;padding:28px;height:100%;border-top:5px solid var(--c);box-shadow:0 4px 12px rgba(0,0,0,.05);cursor:pointer;transition:transform .2s,box-shadow .2s}
+      .svc-card{background:#fff;border-radius:16px;padding:28px;height:100%;border-top:5px solid var(--c);box-shadow:0 4px 12px rgba(0,0,0,.05);cursor:pointer;transition:transform .2s,box-shadow .2s}
       .svc-card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.1)}
       .svc-icon{width:56px;height:56px;border-radius:14px;background:color-mix(in srgb,var(--c) 12%,white);color:var(--c);display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:16px}
       .svc-go{color:var(--c);font-weight:600;font-size:.9rem}
@@ -216,7 +223,7 @@
       .svc-link:hover{background:#f8fafc;border-color:var(--c);color:var(--c)}
       .bar-label{width:38%}.bar-track{width:38%}.bar-value{width:24%}
       .req-card{background:#fff;border-radius:12px;padding:16px 20px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
-          @media (max-width: 576px) { .brand-title { font-size: .85rem; letter-spacing: -.2px; } .brand-subtitle { font-size: .65rem; } }
+      @media (max-width: 576px) { .brand-title { font-size: .85rem; letter-spacing: -.2px; } .brand-subtitle { font-size: .65rem; } }
     </style>
   </head>
   <body>
@@ -490,7 +497,7 @@
                 <a href="https://docs.google.com/spreadsheets/d/16FywWkEg2LPsXxcj_1mWQIms3i6HvJlzVTN5pEA4uVs/edit" target="_blank" class="btn btn-sm btn-outline-success rounded-pill px-3 shadow-sm" style="font-size: 0.8rem;">
                   <i class="bi bi-file-earmark-spreadsheet me-1"></i> ชีทคลังกลาง
                 </a>
-                <a href="https://docs.google.com/spreadsheets/d/1J1emrCvTx7kpu3Gtf3ETl30GGC2F3ovCbiTj2zxCZck/edit" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill px-3 shadow-sm" style="font-size: 0.8rem;">
+                <a href="https://docs.google.com/spreadsheets/d/1JlemrCvTx7kpu3Gtf3ET130GGC2F3ovCbiTj2zxCZck/edit" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill px-3 shadow-sm" style="font-size: 0.8rem;">
                   <i class="bi bi-file-earmark-spreadsheet me-1"></i> ชีท Merchandise
                 </a>
               </div>
@@ -930,7 +937,6 @@
 
 
       // ================= เช็คของ / เพิ่มพัสดุ + จัดกลุ่มโครงการ =================
-      // กลุ่มคำพ้องความหมาย (ไทย/อังกฤษ/เขียนต่างกัน) คั่นด้วย | เพิ่มคำใหม่ได้ที่นี่
       const SYN_RAW = [
         'กรรไกร|scissors|scissor','กาวแท่ง|glue stick|gluestick','กาวน้ำ|liquid glue|white glue','ปากกา|pen|ballpoint|ball pen|ปากกาลูกลื่น',
         'permanent marker|permanent pen|permanent|เปอร์มาเนนท์|เปอมาเนน|มาร์คเกอร์|มากเกอ|marker|sharpie|ปากกาเคมี|ปากกามาร์คเกอร์|ปากกาเมจิก',
@@ -1096,9 +1102,15 @@
           stocksList = data || [];
           renderStocksTable();
           renderBorrowFormItems();
+        }).withFailureHandler(function(err) {
+          console.error('getStocksData error:', err);
+          const tbody = document.getElementById('stocks-tbody');
+          if (tbody) tbody.innerHTML = `<tr><td colspan="6" class="text-center py-5 text-danger">โหลดข้อมูลคลังไม่สำเร็จ: ${esc(err.message)}</td></tr>`;
         }).getStocksData();
 
-        google.script.run.withSuccessHandler(renderDashboardAndStatus).getDashboardData();
+        google.script.run.withSuccessHandler(renderDashboardAndStatus)
+          .withFailureHandler(function(err) { console.error('getDashboardData error:', err); })
+          .getDashboardData();
       }
 
       function renderStocksTable() {
