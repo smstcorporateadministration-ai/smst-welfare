@@ -11,10 +11,11 @@
     <!-- JS Libraries -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+    <script src="config.js"></script>
 
     <!-- ⚠️ แก้ API_URL เป็น URL /exec ของ Apps Script ที่ Deploy แล้ว -->
     <script>
-      const API_URL = 'https://script.google.com/macros/s/AKfycbyS8VKeZ9-H0uShq0BiPg_XpQDkuCPjczXrcthh40u6rlwstkUAEeJlLykZlClsORdvMQ/exec';
+      /* API_URL มาจากไฟล์ config.js */
       window.ADMIN_KEY = '';
 
       // เลียนแบบ google.script.run เดิม เพื่อไม่ต้องแก้โค้ดที่เรียกใช้ทีละจุด
@@ -207,6 +208,14 @@
         .tracking-item { flex-direction: column; align-items: flex-start; gap: 12px; }
         .tracking-item > div:last-child { width: 100%; justify-content: space-between; }
       }
+          .svc-card{background:#fff;border-radius:16px;padding:28px;height:100%;border-top:5px solid var(--c);box-shadow:0 4px 12px rgba(0,0,0,.05);cursor:pointer;transition:transform .2s,box-shadow .2s}
+      .svc-card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.1)}
+      .svc-icon{width:56px;height:56px;border-radius:14px;background:color-mix(in srgb,var(--c) 12%,white);color:var(--c);display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:16px}
+      .svc-go{color:var(--c);font-weight:600;font-size:.9rem}
+      .svc-link{display:flex;align-items:center;gap:10px;padding:10px 14px;margin-top:10px;border:1px solid var(--border-color);border-radius:10px;color:var(--text-main);text-decoration:none;font-size:.9rem;cursor:pointer}
+      .svc-link:hover{background:#f8fafc;border-color:var(--c);color:var(--c)}
+      .bar-label{width:38%}.bar-track{width:38%}.bar-value{width:24%}
+      .req-card{background:#fff;border-radius:12px;padding:16px 20px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
     </style>
   </head>
   <body>
@@ -227,7 +236,12 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
           <div class="navbar-nav ms-auto gap-2 align-items-lg-center mt-3 mt-lg-0 py-2 py-lg-0">
-            <button class="nav-btn active w-100 text-lg-start" id="nav-dashboard" onclick="showPage('dashboard')">หน้าแรก</button>
+            <button class="nav-btn nav-sec d-none w-100 text-lg-start" data-sec="welfare forms consult" id="nav-hub" onclick="showPage('hub')"><i class="bi bi-grid-fill"></i> เลือกบริการ</button>
+            <button class="nav-btn nav-sec d-none w-100 text-lg-start" data-sec="forms" id="nav-fsubmit" onclick="showPage('fsubmit')">ส่งแบบฟอร์มตรวจ</button>
+            <button class="nav-btn nav-sec d-none w-100 text-lg-start" data-sec="forms" id="nav-ftrack" onclick="showPage('ftrack')">ติดตามสถานะ</button>
+            <button class="nav-btn nav-sec d-none text-warning w-100 text-lg-start" data-sec="forms" id="nav-fadmin" onclick="showPage('fadmin')"><i class="bi bi-shield-lock-fill"></i> ฝ่ายทะเบียน</button>
+            <button class="nav-btn nav-sec d-none w-100 text-lg-start" data-sec="consult" id="nav-consult" onclick="showPage('consult')">ขอคำปรึกษา</button>
+            <button class="nav-btn active w-100 text-lg-start" id="nav-dashboard" onclick="showPage('dashboard')">Welfare: หน้าแรก</button>
             <button class="nav-btn w-100 text-lg-start" id="nav-stocks" onclick="showPage('stocks')">คลังอุปกรณ์</button>
             <button class="nav-btn w-100 text-lg-start" id="nav-borrow" onclick="showPage('borrow')">ขอยืมพัสดุ</button>
             <button class="nav-btn w-100 text-lg-start" id="nav-status" onclick="showPage('status')">ตรวจสอบสถานะ</button>
@@ -240,8 +254,123 @@
     <!-- Main Container -->
     <div class="container mt-4 mb-5">
       
+      <!-- PAGE: Hub -->
+      <div id="page-hub" class="page-content">
+        <div class="dash-hero mb-4">
+          <span class="badge bg-warning text-dark mb-3 rounded-pill px-3 py-1 shadow-sm"><i class="bi bi-grid-fill me-1"></i> SMST SERVICES</span>
+          <h1 class="fw-bold mb-2 text-white">ต้องการทำอะไรวันนี้?</h1>
+          <p class="mb-0 fw-light fs-6 text-white opacity-75">เลือกบริการที่ต้องการใช้งาน</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-12 col-lg-4"><div class="svc-card" style="--c:#a11421" onclick="showPage('dashboard')">
+            <div class="svc-icon"><i class="bi bi-box-seam"></i></div>
+            <h5 class="fw-bold">Welfare Center</h5>
+            <p class="text-muted small">ขอยืม-คืนพัสดุ ตรวจสอบคลังอุปกรณ์ และติดตามสถานะคำขอ</p>
+            <span class="svc-go">เข้าใช้งาน <i class="bi bi-arrow-right"></i></span>
+          </div></div>
+          <div class="col-12 col-lg-4"><div class="svc-card" style="--c:#0369a1;cursor:default">
+            <div class="svc-icon"><i class="bi bi-journal-check"></i></div>
+            <h5 class="fw-bold">ฝ่ายทะเบียน</h5>
+            <a class="svc-link" href="https://drive.google.com/drive/folders/1laQtHjNuPIntXYZqweVOyAr04jkWTXgN?usp=drive_link" target="_blank" rel="noopener"><i class="bi bi-folder2-open"></i> Form Templates</a>
+            <a class="svc-link" onclick="showPage('fsubmit')"><i class="bi bi-send-check"></i> ระบบส่งตรวจ Google Forms</a>
+            <a class="svc-link" href="https://script.google.com/macros/s/AKfycbw0XOP9518mTdsDTIk91aaCABMg9h_1-ivVOWEqjKq5BTdn_p_Mjp7e5qVEd9BpzcXx/exec" target="_blank" rel="noopener"><i class="bi bi-award"></i> ระบบค้นหาเกียรติบัตร</a>
+          </div></div>
+          <div class="col-12 col-lg-4"><div class="svc-card" style="--c:#b45309" onclick="showPage('consult')">
+            <div class="svc-icon"><i class="bi bi-lightbulb"></i></div>
+            <h5 class="fw-bold">ฝ่ายการผลิตและการตลาด</h5>
+            <p class="text-muted small">ขอคำปรึกษา วางแผน และประสานงานการผลิตสินค้าเพื่อจำหน่าย</p>
+            <span class="svc-go">ติดต่อขอคำปรึกษา <i class="bi bi-arrow-right"></i></span>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- PAGE: ส่งแบบฟอร์มตรวจ -->
+      <div id="page-fsubmit" class="page-content d-none">
+        <div class="flat-card mx-auto" style="max-width: 800px;">
+          <div class="text-center mb-4 pb-3 border-bottom">
+            <h4 class="fw-bold mb-1">ส่งตรวจ Google Forms</h4>
+            <p class="text-muted small mb-0">ระบบกลางให้ฝ่ายทะเบียนตรวจสอบความถูกต้องก่อนนำไปใช้งาน</p>
+          </div>
+          <div class="alert alert-light border small mb-4"><i class="bi bi-info-circle text-primary me-2"></i>กรุณา<strong>ส่งแบบฟอร์มล่วงหน้าอย่างน้อย 5 วัน</strong> ก่อนวันใช้งานจริง เพื่อเผื่อเวลาแก้ไขตามข้อเสนอแนะ</div>
+          <form id="fform" onsubmit="handleFormReview(event)">
+            <div class="row g-3">
+              <div class="col-12 col-md-6"><div class="form-floating"><input class="form-control" id="f-name" placeholder="." required><label>ชื่อ-นามสกุล</label></div></div>
+              <div class="col-12 col-md-6"><div class="form-floating"><input type="email" class="form-control" id="f-email" placeholder="." required><label>อีเมลสำหรับติดต่อ</label></div></div>
+              <div class="col-12 col-md-6"><div class="form-floating"><input class="form-control" id="f-line" placeholder="."><label>Line ID</label></div></div>
+              <div class="col-12 col-md-6"><div class="form-floating"><select class="form-select dept-select" id="f-dept" onchange="toggleOther(this,'f-dept-other')" required></select><label>สังกัด / ฝ่าย</label></div></div>
+              <div class="col-12 d-none" id="f-dept-other"><input class="form-control" id="f-dept-other-v" placeholder="ระบุโครงการ/สังกัด"></div>
+              <div class="col-12 col-md-6"><div class="form-floating"><input class="form-control" id="f-project" placeholder="." required><label>โครงการ / กิจกรรม</label></div></div>
+              <div class="col-12 col-md-6"><div class="form-floating"><input class="form-control" id="f-formname" placeholder="." required><label>ชื่อแบบฟอร์ม</label></div></div>
+              <div class="col-12 col-md-6"><div class="form-floating"><select class="form-select" id="f-type" onchange="toggleOther(this,'f-type-other')" required></select><label>ประเภทแบบฟอร์ม</label></div></div>
+              <div class="col-12 col-md-6"><div class="form-floating"><input type="date" class="form-control" id="f-date" required><label>วันที่ต้องการนำไปใช้งาน</label></div></div>
+              <div class="col-12 d-none" id="f-type-other"><input class="form-control" id="f-type-other-v" placeholder="ระบุประเภทแบบฟอร์ม"></div>
+              <div class="col-12"><div class="form-floating"><input type="url" class="form-control" id="f-link" placeholder="." required><label>ลิงก์ Google Form ที่ต้องการให้ตรวจสอบ</label></div></div>
+              <div class="col-12"><div class="form-floating"><textarea class="form-control" id="f-notes" placeholder="." style="height:90px"></textarea><label>รายละเอียดที่ต้องการแจ้งเพิ่มเติม (ไม่บังคับ)</label></div></div>
+            </div>
+            <div class="text-center mt-4"><button type="submit" class="btn btn-primary px-5 py-2 rounded-pill shadow-sm w-100" id="f-btn">ส่งให้ฝ่ายทะเบียนตรวจสอบ</button></div>
+          </form>
+        </div>
+      </div>
+
+      <!-- PAGE: ติดตามสถานะแบบฟอร์ม -->
+      <div id="page-ftrack" class="page-content d-none">
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-md"><div class="stat-card total"><div class="stat-title">ส่งเข้ามาทั้งหมด</div><div class="stat-value" id="fs-total">0</div></div></div>
+          <div class="col-6 col-md"><div class="stat-card pending"><div class="stat-title">รอรับเรื่อง</div><div class="stat-value text-warning" id="fs-pending">0</div></div></div>
+          <div class="col-6 col-md"><div class="stat-card approved"><div class="stat-title">ระหว่างตรวจสอบ</div><div class="stat-value text-primary" id="fs-reviewing">0</div></div></div>
+          <div class="col-6 col-md"><div class="stat-card wait-return"><div class="stat-title">ต้องแก้ไข</div><div class="stat-value text-info" id="fs-revision">0</div></div></div>
+          <div class="col-12 col-md"><div class="stat-card success"><div class="stat-title">เสร็จสิ้น</div><div class="stat-value text-success" id="fs-done">0</div></div></div>
+        </div>
+        <div class="flat-card">
+          <h5 class="fw-bold mb-3">ตรวจสอบคำขอของคุณ</h5>
+          <div class="input-group mb-3">
+            <input type="email" class="form-control" id="ft-email" placeholder="กรอกอีเมลที่ใช้ส่งแบบฟอร์ม" onkeydown="if(event.key==='Enter')lookupForms()">
+            <button class="btn btn-primary" onclick="lookupForms()">ค้นหา</button>
+          </div>
+          <div id="ft-list"><div class="text-center py-4 text-muted small">กรอกอีเมลเพื่อดูสถานะคำขอ</div></div>
+        </div>
+      </div>
+
+      <!-- PAGE: ฝ่ายทะเบียน (admin) -->
+      <div id="page-fadmin" class="page-content d-none">
+        <div class="flat-card p-0 overflow-hidden">
+          <div class="p-3 bg-light border-bottom d-flex justify-content-between align-items-center">
+            <h5 class="fw-bold mb-0">ฝ่ายทะเบียน: รายการส่งตรวจ</h5>
+            <button class="btn btn-sm btn-outline-secondary rounded-pill px-3" onclick="loadFAdmin()"><i class="bi bi-arrow-clockwise"></i> รีเฟรช</button>
+          </div>
+          <div class="table-responsive"><table class="table flat-table align-middle mb-0">
+            <thead><tr><th class="ps-4">รหัส / ผู้ส่ง</th><th>แบบฟอร์ม</th><th>สถานะ</th><th class="pe-4 text-end">จัดการ</th></tr></thead>
+            <tbody id="fadmin-tbody"><tr><td colspan="4" class="text-center py-5 text-muted">กำลังโหลด...</td></tr></tbody>
+          </table></div>
+        </div>
+      </div>
+
+      <!-- PAGE: ขอคำปรึกษา -->
+      <div id="page-consult" class="page-content d-none">
+        <div class="flat-card mx-auto" style="max-width: 800px;">
+          <div class="text-center mb-4 pb-3 border-bottom">
+            <h4 class="fw-bold mb-1">ขอคำปรึกษาด้านการผลิตและการตลาด</h4>
+            <p class="text-muted small mb-0">สำหรับโครงการหรือฝ่ายที่มีแผนผลิตสินค้าเพื่อจำหน่าย</p>
+          </div>
+          <form id="cform" onsubmit="handleConsult(event)">
+            <div class="row g-3">
+              <div class="col-12 col-md-6"><div class="form-floating"><input class="form-control" id="c-name" placeholder="." required><label>ชื่อ-นามสกุล</label></div></div>
+              <div class="col-12 col-md-6"><div class="form-floating"><input type="email" class="form-control" id="c-email" placeholder="." required><label>อีเมลติดต่อ</label></div></div>
+              <div class="col-12 col-md-6"><div class="form-floating"><input class="form-control" id="c-line" placeholder="."><label>Line ID</label></div></div>
+              <div class="col-12 col-md-6"><div class="form-floating"><select class="form-select dept-select" id="c-dept" onchange="toggleOther(this,'c-dept-other')" required></select><label>สังกัด / ฝ่าย</label></div></div>
+              <div class="col-12 d-none" id="c-dept-other"><input class="form-control" id="c-dept-other-v" placeholder="ระบุโครงการ/สังกัด"></div>
+              <div class="col-12"><div class="form-floating"><input class="form-control" id="c-project" placeholder="." required><label>ชื่อโครงการ / กิจกรรม</label></div></div>
+              <div class="col-12"><div class="form-floating"><input class="form-control" id="c-product" placeholder="." required><label>สินค้าที่ต้องการผลิตและจัดจำหน่าย</label></div></div>
+              <div class="col-12"><div class="form-floating"><textarea class="form-control" id="c-details" placeholder="." style="height:120px"></textarea><label>รายละเอียดเพิ่มเติม / สิ่งที่ต้องการปรึกษา</label></div></div>
+              <div class="col-12"><label class="form-label small text-muted">แนบรูปภาพหรือตัวอย่าง Reference (ไม่บังคับ)</label><input type="file" class="form-control" id="c-file" accept="image/*,application/pdf"></div>
+            </div>
+            <div class="text-center mt-4"><button type="submit" class="btn btn-primary px-5 py-2 rounded-pill shadow-sm w-100" id="c-btn">ส่งคำขอปรึกษา</button></div>
+          </form>
+        </div>
+      </div>
+
       <!-- PAGE: Dashboard -->
-      <div id="page-dashboard" class="page-content">
+      <div id="page-dashboard" class="page-content d-none">
         
         <div class="dash-hero mb-4">
           <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center position-relative" style="z-index: 2;">
@@ -295,7 +424,7 @@
         </div>
 
         <div class="flat-card">
-          <div class="section-title"><span class="section-dash">—</span> ภาพรวมสถานะคำขอ</div>
+          <div class="section-title"><span class="section-dash">—</span> ภาพรวมตามโครงการที่ยืม</div>
           <div id="status-bars-container">
             <div class="text-start py-3 text-muted small">ยังไม่มีข้อมูลคำขอในระบบ</div>
           </div>
@@ -520,6 +649,13 @@
         </div>
 
         <div id="admin-panel-box" class="d-none">
+          <div class="flat-card">
+            <h5 class="fw-bold mb-1"><i class="bi bi-search-heart me-1"></i> เช็คของ / เพิ่มพัสดุ</h5>
+            <p class="text-muted small">พิมพ์ชื่อของที่ต้องการเช็คทีละบรรทัด ใส่จำนวนต่อท้ายได้ (เช่น "scissors 5") ระบบจะหาของที่ชื่อใกล้เคียงในคลัง รวมถึงเขียนต่างกันและคนละภาษา ถ้ายังไม่มีกดเพิ่มลงชีทได้เลย</p>
+            <textarea id="chk-input" class="form-control mb-2" rows="4" placeholder="กรรไกร 5&#10;glue stick 4&#10;เทปใส 2"></textarea>
+            <button class="btn btn-primary rounded-pill px-4" onclick="runItemCheck()">ตรวจสอบ</button>
+            <div id="chk-result" class="mt-3"></div>
+          </div>
           <div class="flat-card p-0 overflow-hidden">
             <div class="p-3 bg-light d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 border-bottom">
               <h5 class="fw-bold mb-0 text-dark">ระบบจัดการสถานะคำขอ</h5>
@@ -615,7 +751,321 @@
         }).checkExistingSignature(nameInput);
       }
 
+
+      // ================= SMST Services: hub / ส่งตรวจฟอร์ม / ขอคำปรึกษา =================
+      const SECTION = {hub:'hub',dashboard:'welfare',stocks:'welfare',borrow:'welfare',status:'welfare',admin:'welfare',fsubmit:'forms',ftrack:'forms',fadmin:'forms',consult:'consult'};
+      const DEPTS = ['สำนักนายกสหพันธ์ฯ','สื่อสารองค์กร','ส่งเสริมความสัมพันธ์องค์กร','ส่งเสริมคุณธรรม จริยธรรม และกิจกรรมเพื่อสังคม','พัฒนาคุณภาพนิสิตนักศึกษาแพทย์และนักเรียนแพทย์ทหาร','บริหารองค์กร','การเงิน','เลขานุการ','อื่นๆ'];
+      const FTYPES = ['แบบฟอร์มรับสมัครคณะทำงาน','แบบฟอร์มลงทะเบียนเข้าร่วมงาน','แบบฟอร์มประเมินโครงการ','แบบฟอร์มสำรวจความคิดเห็น','แบบฟอร์มโหวตหรือลงคะแนนเสียง','อื่นๆ'];
+      let fAdminList = [];
+
+      function applySection(p) {
+        const s = SECTION[p];
+        document.querySelectorAll('.nav-sec').forEach(b => b.classList.toggle('d-none', !b.dataset.sec.split(' ').includes(s)));
+      }
+      function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+      function fillSelect(id, arr) { document.getElementById(id).innerHTML = '<option value="" selected disabled>-- เลือก --</option>' + arr.map(x => `<option>${x}</option>`).join(''); }
+      function toggleOther(sel, id) { document.getElementById(id).classList.toggle('d-none', sel.value !== 'อื่นๆ'); }
+      function pick(selId, otherId) { const v = document.getElementById(selId).value; return v === 'อื่นๆ' ? 'อื่นๆ: ' + document.getElementById(otherId).value.trim() : v; }
+      function readFileData(file, cb) {
+        if (!file) return cb('');
+        const rd = new FileReader();
+        rd.onload = e => {
+          if (!file.type.startsWith('image/')) {
+            if (file.size > 4e6) { Swal.fire('ไฟล์ใหญ่เกินไป', 'จำกัดไม่เกิน 4 MB', 'warning'); return cb(null); }
+            return cb(e.target.result);
+          }
+          const img = new Image();
+          img.onload = () => {
+            const k = Math.min(1, 1400 / Math.max(img.width, img.height));
+            const c = document.createElement('canvas'); c.width = img.width * k; c.height = img.height * k;
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            cb(c.toDataURL('image/jpeg', 0.8));
+          };
+          img.src = e.target.result;
+        };
+        rd.readAsDataURL(file);
+      }
+      function fBadge(s) {
+        const m = {'รอรับเรื่อง':'warning','ระหว่างการตรวจสอบ':'info','ต้องแก้ไขเพิ่มเติม':'danger','เสร็จสิ้น':'success'};
+        return `<span class="badge-soft-${m[s] || 'secondary'}">${esc(s)}</span>`;
+      }
+      function sendBusy(btn, on, label) { btn.disabled = on; btn.innerHTML = on ? 'กำลังส่ง...' : label; }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        ['dashboard','stocks','borrow','status','admin'].forEach(k => { const b = document.getElementById('nav-' + k); b.classList.add('nav-sec'); b.dataset.sec = 'welfare'; });
+        const brand = document.querySelector('.navbar .d-flex.align-items-center');
+        brand.style.cursor = 'pointer'; brand.onclick = () => showPage('hub');
+        document.querySelectorAll('.dept-select').forEach(el => fillSelect(el.id, DEPTS));
+        fillSelect('f-type', FTYPES);
+        try { document.getElementById('ft-email').value = localStorage.getItem('smstEmail') || ''; } catch (e) {}
+        showPage('hub');
+      });
+
+      // ---- ส่งตรวจ Google Forms ----
+      function handleFormReview(e) {
+        e.preventDefault();
+        const v = id => document.getElementById(id).value.trim();
+        const days = (new Date(v('f-date')) - new Date(new Date().toDateString())) / 864e5;
+        const go = () => {
+          const btn = document.getElementById('f-btn'); sendBusy(btn, true);
+          const email = v('f-email');
+          google.script.run.withSuccessHandler(res => {
+            sendBusy(btn, false, 'ส่งให้ฝ่ายทะเบียนตรวจสอบ');
+            if (!res.success) return Swal.fire('ผิดพลาด', res.message, 'error');
+            try { localStorage.setItem('smstEmail', email); } catch (e) {}
+            Swal.fire({ icon: 'success', title: 'ส่งเรียบร้อย', text: 'รหัสคำขอ ' + res.id + ' (ส่งอีเมลยืนยันแล้ว)', confirmButtonColor: '#10b981' });
+            document.getElementById('fform').reset();
+            document.getElementById('ft-email').value = email; showPage('ftrack'); lookupForms();
+          }).withFailureHandler(err => { sendBusy(btn, false, 'ส่งให้ฝ่ายทะเบียนตรวจสอบ'); Swal.fire('ผิดพลาด', err.message, 'error'); })
+          .submitFormReview({ name: v('f-name'), email: email, line: v('f-line'), dept: pick('f-dept', 'f-dept-other-v'), project: v('f-project'), formName: v('f-formname'), formType: pick('f-type', 'f-type-other-v'), useDate: v('f-date'), formLink: v('f-link'), notes: v('f-notes') });
+        };
+        if (days < 5) Swal.fire({ icon: 'warning', title: 'ใกล้วันใช้งานมาก', text: 'ระเบียบกำหนดให้ส่งล่วงหน้าอย่างน้อย 5 วัน ต้องการส่งต่อหรือไม่', showCancelButton: true, confirmButtonText: 'ส่งต่อ', cancelButtonText: 'ยกเลิก', confirmButtonColor: '#a11421' }).then(r => { if (r.isConfirmed) go(); });
+        else go();
+      }
+      function loadFStats() {
+        google.script.run.withSuccessHandler(s => ['total','pending','reviewing','revision','done'].forEach(k => document.getElementById('fs-' + k).innerText = s[k])).getFormStats();
+      }
+      function lookupForms() {
+        const em = document.getElementById('ft-email').value.trim(); if (!em) return;
+        const box = document.getElementById('ft-list');
+        box.innerHTML = '<div class="text-center py-4 text-muted">กำลังโหลด...</div>';
+        google.script.run.withSuccessHandler(list => {
+          box.innerHTML = list.length ? list.reverse().map(o => `
+            <div class="req-card">
+              <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                <div><div class="fw-bold">${esc(o.FormName)}</div><small class="text-muted">${esc(o.ID)} · ${esc(o.Project)} · ใช้งาน ${esc(o.UseDate)}</small></div>
+                <div class="text-end">${fBadge(o.Status)}<br><small class="text-muted">${esc(o.Tag)}${o.Reviewer ? ' · ผู้ตรวจ: ' + esc(o.Reviewer) : ''}</small></div>
+              </div>
+              ${o.Status === 'ต้องแก้ไขเพิ่มเติม' ? `<div class="alert alert-danger small mt-3 mb-2" style="white-space:pre-line"><strong>สิ่งที่ต้องแก้ไข:</strong>\n${esc(o.FeedbackText)}${o.FeedbackFile ? `\n<a href="${esc(o.FeedbackFile)}" target="_blank" rel="noopener">ดูไฟล์ฟีดแบค</a>` : ''}</div>
+                <button class="btn btn-sm btn-primary rounded-pill" onclick="resubmitForm('${esc(o.ID)}')">แก้ไขเรียบร้อยแล้ว / Resubmit for Review</button>` : ''}
+            </div>`).join('') : '<div class="text-center py-4 text-muted small">ไม่พบคำขอของอีเมลนี้</div>';
+          try { localStorage.setItem('smstEmail', em); } catch (e) {}
+        }).trackFormReviews(em);
+      }
+      function resubmitForm(id) {
+        Swal.fire({ title: 'ส่งกลับให้ฝ่ายทะเบียนตรวจอีกครั้ง?', text: 'กรุณาแก้ไข Google Form ตามฟีดแบคให้เรียบร้อยก่อน', icon: 'question', showCancelButton: true, confirmButtonText: 'ส่งกลับ', cancelButtonText: 'ยกเลิก', confirmButtonColor: '#a11421' }).then(r => {
+          if (!r.isConfirmed) return;
+          google.script.run.withSuccessHandler(res => {
+            if (res.success) { Swal.fire({ icon: 'success', title: 'ส่งกลับเรียบร้อย', timer: 1400, showConfirmButton: false }); lookupForms(); loadFStats(); }
+            else Swal.fire('ผิดพลาด', res.message, 'error');
+          }).resubmitFormReview(id, document.getElementById('ft-email').value);
+        });
+      }
+
+      // ---- ฝ่ายทะเบียน (ต้องใช้รหัส Admin) ----
+      function ensureAdmin(cb, stay) {
+        if (window.ADMIN_KEY) return cb();
+        Swal.fire({ title: 'เข้าสู่ระบบฝ่ายทะเบียน', input: 'password', inputPlaceholder: 'รหัสผ่าน Admin', showCancelButton: true, confirmButtonText: 'เข้าสู่ระบบ', cancelButtonText: 'ยกเลิก', confirmButtonColor: '#1e293b' }).then(r => {
+          if (!r.isConfirmed) return stay ? null : showPage('hub');
+          window.ADMIN_KEY = r.value;
+          google.script.run.withSuccessHandler(ok => {
+            if (ok) cb(); else { window.ADMIN_KEY = ''; Swal.fire('รหัสผ่านไม่ถูกต้อง', '', 'error'); if (!stay) showPage('hub'); }
+          }).withFailureHandler(() => { window.ADMIN_KEY = ''; }).verifyAdmin();
+        });
+      }
+      function loadFAdmin() {
+        ensureAdmin(() => google.script.run.withSuccessHandler(list => { fAdminList = list; renderFAdmin(); }).adminGetFormReviews());
+      }
+      function renderFAdmin() {
+        const tb = document.getElementById('fadmin-tbody');
+        if (!fAdminList.length) { tb.innerHTML = '<tr><td colspan="4" class="text-center py-5 text-muted">ยังไม่มีแบบฟอร์มที่ส่งเข้ามา</td></tr>'; return; }
+        tb.innerHTML = fAdminList.slice().reverse().map(o => {
+          let btns = '';
+          if (o.Status === 'รอรับเรื่อง') btns = `<button class="btn btn-sm btn-primary rounded-pill" onclick="claimForm('${esc(o.ID)}')">รับงาน</button>`;
+          if (o.Status === 'ระหว่างการตรวจสอบ') btns = `<button class="btn btn-sm btn-outline-danger rounded-pill me-1" onclick="reviseForm('${esc(o.ID)}')">ขอแก้ไข</button><button class="btn btn-sm btn-success rounded-pill" onclick="approveForm('${esc(o.ID)}')">อนุมัติ</button>`;
+          return `<tr>
+            <td class="ps-4"><span class="badge bg-light text-dark border mb-1">${esc(o.ID)}</span><br><strong class="small">${esc(o.Name)}</strong><br><small class="text-muted">${esc(o.Dept)}<br>${esc(o.Email)}${o.LineID ? ' · Line: ' + esc(o.LineID) : ''}</small></td>
+            <td><div class="fw-semibold small">${esc(o.FormName)}</div><small class="text-muted">${esc(o.Project)} · ${esc(o.FormType)}<br>ใช้งาน ${esc(o.UseDate)}</small><br><a class="small" href="${esc(o.FormLink)}" target="_blank" rel="noopener">เปิดฟอร์ม</a>${o.Notes ? `<div class="small text-secondary">${esc(o.Notes)}</div>` : ''}</td>
+            <td>${fBadge(o.Status)}<br><small class="text-muted">${esc(o.Tag)}${o.Reviewer ? '<br>ผู้ตรวจ: ' + esc(o.Reviewer) : ''}</small></td>
+            <td class="pe-4 text-end text-nowrap">${btns}</td></tr>`;
+        }).join('');
+      }
+      function adminCall(fn, args, okMsg) {
+        Swal.fire({ title: 'กำลังบันทึก...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+        const r = google.script.run.withSuccessHandler(res => {
+          if (res && res.success) { Swal.fire({ icon: 'success', title: okMsg, timer: 1200, showConfirmButton: false }); loadFAdmin(); }
+          else Swal.fire('ผิดพลาด', (res && res.message) || 'ไม่สำเร็จ', 'error');
+        }).withFailureHandler(err => Swal.fire('ผิดพลาด', err.message, 'error'));
+        r[fn].apply(r, args);
+      }
+      function claimForm(id) {
+        let last = ''; try { last = localStorage.getItem('smstReviewer') || ''; } catch (e) {}
+        Swal.fire({ title: 'รับงานตรวจสอบ', input: 'text', inputValue: last, inputPlaceholder: 'ชื่อผู้ตรวจสอบ', showCancelButton: true, confirmButtonText: 'รับงาน', cancelButtonText: 'ยกเลิก', confirmButtonColor: '#a11421',
+          inputValidator: v => !v.trim() && 'กรุณาระบุชื่อ' }).then(r => {
+          if (!r.isConfirmed) return;
+          try { localStorage.setItem('smstReviewer', r.value); } catch (e) {}
+          adminCall('claimFormReview', [id, r.value], 'รับงานแล้ว');
+        });
+      }
+      function reviseForm(id) {
+        Swal.fire({ title: 'แจ้งให้แก้ไขเพิ่มเติม', html: '<textarea id="rv-text" class="form-control mb-2" rows="4" placeholder="รายละเอียดที่ต้องแก้ไข"></textarea><input type="file" id="rv-file" class="form-control" accept="image/*,application/pdf">',
+          showCancelButton: true, confirmButtonText: 'ส่งฟีดแบค', cancelButtonText: 'ยกเลิก', confirmButtonColor: '#a11421',
+          preConfirm: () => { const t = document.getElementById('rv-text').value.trim(); if (!t) { Swal.showValidationMessage('กรุณาระบุรายละเอียดที่ต้องแก้ไข'); return false; } return { t: t, f: document.getElementById('rv-file').files[0] }; }
+        }).then(r => {
+          if (!r.isConfirmed) return;
+          readFileData(r.value.f, data => { if (data !== null) adminCall('requestFormRevision', [id, r.value.t, data], 'ส่งฟีดแบคแล้ว'); });
+        });
+      }
+      function approveForm(id) {
+        Swal.fire({ title: 'อนุมัติแบบฟอร์มนี้?', icon: 'question', showCancelButton: true, confirmButtonText: 'อนุมัติ', cancelButtonText: 'ยกเลิก', confirmButtonColor: '#10b981' }).then(r => { if (r.isConfirmed) adminCall('approveFormReview', [id], 'อนุมัติแล้ว'); });
+      }
+
+      // ---- ขอคำปรึกษา ----
+      function handleConsult(e) {
+        e.preventDefault();
+        const v = id => document.getElementById(id).value.trim();
+        readFileData(document.getElementById('c-file').files[0], data => {
+          if (data === null) return;
+          const btn = document.getElementById('c-btn'); sendBusy(btn, true);
+          google.script.run.withSuccessHandler(res => {
+            sendBusy(btn, false, 'ส่งคำขอปรึกษา');
+            if (!res.success) return Swal.fire('ผิดพลาด', res.message, 'error');
+            Swal.fire({ icon: 'success', title: 'ส่งคำขอเรียบร้อย', text: 'ฝ่ายการผลิตและการตลาดจะติดต่อกลับ (รหัส ' + res.id + ')', confirmButtonColor: '#10b981' });
+            document.getElementById('cform').reset(); showPage('hub');
+          }).withFailureHandler(err => { sendBusy(btn, false, 'ส่งคำขอปรึกษา'); Swal.fire('ผิดพลาด', err.message, 'error'); })
+          .submitConsult({ name: v('c-name'), email: v('c-email'), line: v('c-line'), dept: pick('c-dept', 'c-dept-other-v'), project: v('c-project'), product: v('c-product'), details: v('c-details'), file: data });
+        });
+      }
+
+
+      // ================= เช็คของ / เพิ่มพัสดุ + จัดกลุ่มโครงการ =================
+      // กลุ่มคำพ้องความหมาย (ไทย/อังกฤษ/เขียนต่างกัน) คั่นด้วย | เพิ่มคำใหม่ได้ที่นี่
+      const SYN_RAW = [
+        'กรรไกร|scissors|scissor','กาวแท่ง|glue stick|gluestick','กาวน้ำ|liquid glue|white glue','ปากกา|pen|ballpoint|ball pen|ปากกาลูกลื่น',
+        'permanent marker|permanent pen|permanent|เปอร์มาเนนท์|เปอมาเนน|มาร์คเกอร์|มากเกอ|marker|sharpie|ปากกาเคมี|ปากกามาร์คเกอร์|ปากกาเมจิก',
+        'ปากกาไวท์บอร์ด|ไวท์บอร์ดมาร์คเกอร์|whiteboard marker|white board marker','เทปใส|เทปกาวใส|clear tape|scotch tape|transparent tape',
+        'เทปผ้า|เทปผ้ากาว|cloth tape|duct tape|gaffer tape','เทปกระดาษ|เทปย่น|masking tape|paper tape','เทปโฟม|foam tape',
+        'เทปกาวสองหน้า|เทปสองหน้า|double sided tape|double side tape','แท่นเทป|ที่ใส่เทป|ที่ตัดเทป|tape dispenser|tape cutter',
+        'คัตเตอร์|มีดคัตเตอร์|คัดเตอ|cutter|box cutter','ไม้บรรทัด|ruler','กบเหลา|กบเหลาดินสอ|sharpener|pencil sharpener',
+        'เครื่องเย็บกระดาษ|แม็ก|แม็กเย็บกระดาษ|เครื่องแม็ก|stapler','ลูกแม็ก|ลวดเย็บกระดาษ|staples|staple','คลิปบอร์ด|กระดานหนีบ|clipboard|clip board',
+        'สีไม้|ดินสอสี|colored pencil|colour pencil|coloured pencil|color pencil','สีน้ำ|watercolor|water color|watercolour',
+        'สติกเกอร์|สติ๊กเกอร์|สติ้กเกอร์|สติกเกอ|sticker|stickers','สมุดโน้ต|notepad|note pad|notebook|สมุดจด','โพสต์อิท|โพสอิท|post it|postit|sticky note|กระดาษโน้ต',
+        'ซองใส่เอกสาร|ซองเอกสาร|document envelope|envelope','ฮูล่าฮูป|ฮูลาฮูป|ฮุลาฮุฟ|hula hoop|hulahoop','กรวย|cone|traffic cone','ลูกบอล|บอล|ball',
+        'ที่สูบลม|เครื่องสูบลม|air pump|pump','เสื่อ|mat|เสื่อโยคะ|yoga mat','ไมค์|ไมโครโฟน|ไมค์โครโฟน|microphone|mic',
+        'ลูกปิงปอง|ปิงปอง|ping pong ball|table tennis ball|pingpong ball','ไม้ปิงปอง|ping pong paddle|table tennis paddle|paddle',
+        'หน้ากากอนามัย|หน้ากาก|แมส|mask|face mask|medimask|surgical mask','ถุงมือ|glove|gloves','จานกระดาษ|paper plate|จาน|plate','แก้วกระดาษ|paper cup|แก้ว|ถ้วย|cup',
+        'ช้อน|spoon','ไม้ไอติม|ไม้ไอศกรีม|ไม้ไอศครีม|ice cream stick|popsicle stick|craft stick','ผ้าปิดตา|ที่ปิดตา|eye mask|blindfold','พัด|พัดพลาสติก|พัดลม|fan|hand fan',
+        'เชือก|rope|string|twine','ริบบิ้น|ribbon','ด้าย|thread','ลูกโป่ง|balloon','ร่ม|umbrella','ป้ายชื่อ|name tag|nametag|name badge|badge','สายคล้องคอ|lanyard',
+        'กระดาษ a4|a4 paper|กระดาษถ่ายเอกสาร','กระดาษ|paper','มินิกอล์ฟ|มินิกอฟ|mini golf|minigolf','บิงโก|bingo','ครอสเวิร์ด|คอสเวิด|crossword','ยาดม|inhaler|nasal inhaler',
+        'ยางลบ|eraser|rubber','ดินสอ|pencil','ที่เจาะกระดาษ|hole punch|punch','คลิป|clip|paper clip|คลิปหนีบ|binder clip','ป้ายไวนิล|ไวนิล|vinyl banner|banner|แบนเนอร์',
+        'backdrop|แบคดร็อป|แบ็คดรอป','ขาตั้ง|standee|สแตนดี้|stand','ถุงผ้า|tote bag|canvas bag|tote','เสื้อ|shirt|t-shirt|tshirt|เสื้อยืด','เสื้อกาวน์|white coat|lab coat|gown'
+      ];
+      const SYN_RULES = (() => {
+        const r = [];
+        SYN_RAW.forEach((g, i) => g.split('|').forEach(t => { t = t.trim().toLowerCase().replace(/-/g, ' '); if (t) r.push({ t: t, c: String.fromCharCode(0xE000 + i) }); }));
+        r.sort((a, b) => b.t.length - a.t.length);
+        r.forEach(x => { x.re = /^[a-z0-9 ]+$/.test(x.t) ? new RegExp('\\b' + x.t.split(' ').join('\\s*') + '\\b', 'g') : new RegExp(x.t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'); });
+        return r;
+      })();
+      function canon(s) {
+        s = String(s || '').replace(/^\[.*?\]\s*/, '').toLowerCase().replace(/[^a-z0-9\u0E00-\u0E7F\s]/g, ' ');
+        SYN_RULES.forEach(x => { s = s.replace(x.re, x.c); });
+        return s.replace(/\s+/g, '');
+      }
+      function bigrams(s) { const m = new Map(); for (let i = 0; i < s.length - 1; i++) { const g = s.slice(i, i + 2); m.set(g, (m.get(g) || 0) + 1); } return m; }
+      function dice(a, b) {
+        if (a === b) return 1;
+        if (a.length < 2 || b.length < 2) return 0;
+        const A = bigrams(a), B = bigrams(b); let n = 0;
+        A.forEach((v, k) => { if (B.has(k)) n += Math.min(v, B.get(k)); });
+        return 2 * n / ((a.length - 1) + (b.length - 1));
+      }
+      function findSimilar(q) {
+        const cq = canon(q); if (!cq) return [];
+        return stocksList.map(row => {
+          const cn = canon(row[1]); let sc = dice(cq, cn);
+          if (cq === cn) sc = 1;
+          else if (Math.min(cq.length, cn.length) >= 2 && (cn.includes(cq) || cq.includes(cn))) sc = Math.max(sc, 0.75);
+          const PU = /[\uE000-\uF8FF]/g, a1 = cq.match(PU) || [], b1 = cn.match(PU) || [];
+          if (cq !== cn && a1.some(c => b1.includes(c))) sc = Math.max(sc, 0.75 + 0.25 * dice(cq.replace(PU, ''), cn.replace(PU, '')));
+          return { row: row, sc: sc };
+        }).filter(x => x.sc >= 0.5).sort((a, b) => b.sc - a.sc).slice(0, 5);
+      }
+      let chkRows = [];
+      function runItemCheck() {
+        const box = document.getElementById('chk-result');
+        if (!stocksList.length) { box.innerHTML = '<div class="text-muted small">ยังโหลดรายการคลังไม่เสร็จ ลองใหม่อีกครั้ง</div>'; return; }
+        chkRows = document.getElementById('chk-input').value.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+          const m = l.match(/^(.*?)[\s:x×-]*(\d+)\s*(?:แพ็ค|แพค|ชิ้น|อัน|ม้วน|ชุด|กล่อง|แผ่น|ใบ|ตัว|pcs|pack|set|box)?\s*$/i);
+          const ok = m && m[1].trim();
+          const name = ok ? m[1].trim() : l;
+          return { name: name, qty: ok ? parseInt(m[2], 10) : 0, matches: findSimilar(name) };
+        });
+        box.innerHTML = chkRows.map((c, i) => {
+          const exact = c.matches.length && c.matches[0].sc >= 1;
+          const badge = exact ? '<span class="badge-soft-success">มีแล้ว</span>' : c.matches.length ? '<span class="badge-soft-warning">อาจมีแล้ว</span>' : '<span class="badge-soft-danger">ยังไม่มี</span>';
+          const list = c.matches.map(m => `<div class="small text-secondary">• <strong>${esc(m.row[0])}</strong> ${esc(String(m.row[1]).replace(/^\[.*?\]\s*/, ''))} <span class="text-muted">[${esc(m.row[6])}]</span> คงเหลือ <strong>${esc(m.row[2])}</strong> ${m.sc >= 1 ? '(ตรงกัน)' : m.sc >= 0.75 ? '(น่าจะชิ้นเดียวกัน)' : '(คล้ายกัน)'}</div>`).join('');
+          return `<div class="req-card"><div class="d-flex justify-content-between align-items-center flex-wrap gap-2"><div class="fw-bold">${esc(c.name)}${c.qty ? ' <span class="text-muted fw-normal">× ' + c.qty + '</span>' : ''}</div><div>${badge}</div></div>${list}
+            <div class="mt-2"><button class="btn btn-sm ${exact ? 'btn-outline-secondary' : 'btn-primary'} rounded-pill" onclick="openAddItem(${i})"><i class="bi bi-plus-lg"></i> ${exact ? 'เพิ่มเป็นรายการใหม่อยู่ดี' : 'เพิ่มเป็นของใหม่'}</button></div></div>`;
+        }).join('');
+      }
+      function openAddItem(i) {
+        const c = chkRows[i];
+        const tabs = [...new Set(stocksList.map(r => r[6]))];
+        const best = c.matches.length ? c.matches[0].row[6] : tabs[0];
+        Swal.fire({
+          title: 'เพิ่มพัสดุใหม่',
+          html: `<div class="text-start small">
+            <label>ชื่อรายการ</label><input id="ai-name" class="form-control form-control-sm" value="${esc(c.name)}">
+            <label class="mt-2">แท็บในชีทคลัง</label><select id="ai-sheet" class="form-select form-select-sm">${tabs.map(t => `<option ${t === best ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>
+            <div class="row g-2 mt-1"><div class="col-6"><label>จำนวนรับแรกเข้า</label><input id="ai-qty" type="number" min="1" class="form-control form-control-sm" value="${c.qty || 1}"></div>
+            <div class="col-6"><label>หน่วย</label><select id="ai-unit" class="form-select form-select-sm">${['pcs','pk','set','box','dz','m','kg','L'].map(u => `<option>${u}</option>`).join('')}</select></div></div>
+            <label class="mt-2">รูปแบบ</label><select id="ai-mode" class="form-select form-select-sm"><option>ยืม</option><option>เบิก</option></select>
+            <label class="mt-2">รายละเอียด (ไม่บังคับ)</label><input id="ai-detail" class="form-control form-control-sm"></div>`,
+          showCancelButton: true, confirmButtonText: 'เพิ่มลงชีท', cancelButtonText: 'ยกเลิก', confirmButtonColor: '#a11421',
+          preConfirm: () => {
+            const g = id => document.getElementById(id).value.trim();
+            if (!g('ai-name')) { Swal.showValidationMessage('กรุณาระบุชื่อ'); return false; }
+            if (!(parseInt(g('ai-qty'), 10) >= 1)) { Swal.showValidationMessage('จำนวนต้องตั้งแต่ 1 ขึ้นไป'); return false; }
+            return { name: g('ai-name'), sheet: g('ai-sheet'), qty: g('ai-qty'), unit: g('ai-unit'), mode: g('ai-mode'), detail: g('ai-detail') };
+          }
+        }).then(r => {
+          if (!r.isConfirmed) return;
+          ensureAdmin(() => {
+          Swal.fire({ title: 'กำลังเพิ่ม...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+          google.script.run.withSuccessHandler(res => {
+            if (res && res.success) {
+              Swal.fire({ icon: 'success', title: 'เพิ่มแล้ว', text: 'รหัส ' + res.code, timer: 1800, showConfirmButton: false });
+              google.script.run.withSuccessHandler(d => { stocksList = d || []; renderStocksTable(); renderBorrowFormItems(); runItemCheck(); }).getStocksData();
+            } else Swal.fire('ผิดพลาด', (res && res.message) || 'ไม่สำเร็จ', 'error');
+          }).withFailureHandler(e => Swal.fire('ผิดพลาด', e.message, 'error')).addStockItem(r.value);
+          }, true);
+        });
+      }
+
+      // รวมชื่อโครงการที่เขียนต่างกันเล็กน้อยให้เป็นโครงการเดียวกัน
+      function projKey(s) { return String(s || '').toLowerCase().replace(/(?:20|25)\d{2}/g, ' ').replace(/[\s\-_.,:;()\[\]{}"'“”‘’\/\\|!?ๆฯ]+/g, ''); }
+      function sameProject(a, b) {
+        if (a === b) return true;
+        const sh = a.length <= b.length ? a : b, lg = a.length <= b.length ? b : a;
+        if (sh.length >= 6 && lg.includes(sh)) return true;
+        return dice(a, b) >= 0.8;
+      }
+      function renderProjectBars(recs) {
+        const box = document.getElementById('status-bars-container'); if (!box) return;
+        const cl = [];
+        (recs || []).forEach(r => {
+          const name = String(r[9] || '').trim() || 'ไม่ระบุโครงการ', key = projKey(name), dg = key.replace(/\D/g, '');
+          let c = cl.find(x => x.dg === dg && sameProject(x.key, key));
+          if (!c) { c = { key: key, dg: dg, names: {}, n: 0, active: 0 }; cl.push(c); }
+          c.names[name] = (c.names[name] || 0) + 1; c.n++;
+          if (!/คืนสำเร็จ|เสร็จสิ้น|ไม่อนุมัติ/.test(r[10] || '')) c.active++;
+        });
+        if (!cl.length) { box.innerHTML = '<div class="text-start py-3 text-muted small">ยังไม่มีข้อมูลคำขอในระบบ</div>'; return; }
+        cl.sort((a, b) => b.n - a.n);
+        const max = cl[0].n;
+        box.innerHTML = cl.slice(0, 12).map(c => {
+          const ns = Object.keys(c.names).sort((a, b) => c.names[b] - c.names[a]);
+          return `<div class="bar-row"><div class="bar-label" title="${esc(ns.join(' / '))}">${esc(ns[0])}${ns.length > 1 ? `<div class="text-muted" style="font-size:.7rem">รวม ${ns.length} รูปแบบการเขียน</div>` : ''}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.round(c.n / max * 100)}%;background-color:#3b82f6"></div></div>
+            <div class="bar-value">${c.n} <span class="fw-normal text-muted small ms-1">(ค้าง ${c.active})</span></div></div>`;
+        }).join('') + (cl.length > 12 ? `<div class="small text-muted mt-2">และอีก ${cl.length - 12} โครงการ</div>` : '');
+      }
+
       function showPage(pageId) {
+        applySection(pageId);
+        if (pageId === 'ftrack') loadFStats();
+        if (pageId === 'fadmin') loadFAdmin();
         document.querySelectorAll('.page-content').forEach(el => el.classList.add('d-none'));
         document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
         
@@ -758,33 +1208,7 @@
         document.getElementById('kpi-returned').innerText = countReturned;
         document.getElementById('total-req-badge').innerText = `${total} รายการ`;
 
-        let barsContainer = document.getElementById('status-bars-container');
-        if(barsContainer) {
-            barsContainer.innerHTML = '';
-            for(let key in statusBreakdown) {
-                let val = statusBreakdown[key];
-                if(val > 0) {
-                    let pct = Math.round((val / total) * 100);
-                    
-                    let colorClass = '#64748b'; // default
-                    if(key.includes('รอตรวจสอบ') && !key.includes('คืน')) colorClass = '#f59e0b';
-                    if(key.includes('อนุมัติ')) colorClass = '#3b82f6';
-                    if(key.includes('รอการส่งคืน')) colorClass = '#06b6d4';
-                    if(key.includes('เสร็จสิ้น') || key.includes('คืนสำเร็จ')) colorClass = '#10b981';
-                    if(key.includes('ไม่อนุมัติ')) colorClass = '#ef4444';
-
-                    barsContainer.innerHTML += `
-                    <div class="bar-row">
-                        <div class="bar-label">${key}</div>
-                        <div class="bar-track">
-                            <div class="bar-fill" style="width: ${pct}%; background-color: ${colorClass};"></div>
-                        </div>
-                        <div class="bar-value">${val} <span class="fw-normal text-muted small ms-1">(${pct}%)</span></div>
-                    </div>`;
-                }
-            }
-            if(total === 0) barsContainer.innerHTML = '<div class="text-start py-3 text-muted small">ยังไม่มีข้อมูลคำขอในระบบ</div>';
-        }
+        renderProjectBars(allBorrowRecords);
 
         let statusContainer = document.getElementById('request-tracking-list');
         let adminTbody = document.getElementById('admin-tbody');
