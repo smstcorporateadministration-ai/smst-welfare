@@ -54,10 +54,12 @@
     <style>
       :root {
         --primary-red: #a11421;
+        --primary-red-dark: #6f0c15;
         --primary-red-hover: #83101b; 
-        --surface-bg: #f4f6f9;
+        --gold-accent: #d4af37;
+        --surface-bg: #f1f5f9;
         --card-bg: #ffffff;
-        --text-main: #1e293b;
+        --text-main: #0f172a;
         --text-muted: #64748b;
         --border-color: #e2e8f0;
       }
@@ -69,97 +71,243 @@
       }
 
       .navbar-custom { 
-        background-color: var(--primary-red);
-        border-bottom: 2px solid rgba(0,0,0,0.1);
+        background: linear-gradient(90deg, var(--primary-red-dark) 0%, var(--primary-red) 100%);
+        border-bottom: 1px solid rgba(255,255,255,0.12);
+        box-shadow: 0 2px 12px rgba(111, 12, 21, 0.25);
       }
-      .brand-title { font-size: 1.15rem; font-weight: 700; color: #ffffff; line-height: 1.2; }
-      .brand-subtitle { font-size: 0.75rem; color: rgba(255,255,255,0.7); font-weight: 400; }
+      .brand-title { font-size: 1.1rem; font-weight: 700; color: #ffffff; line-height: 1.2; letter-spacing: 0.2px; }
+      .brand-subtitle { font-size: 0.72rem; color: rgba(255,255,255,0.75); font-weight: 400; }
       
       .nav-btn { 
-        color: rgba(255,255,255,0.8); 
+        color: rgba(255,255,255,0.85); 
         background: transparent; 
         border: none; 
-        padding: 8px 16px; 
-        border-radius: 8px; 
+        padding: 8px 15px; 
+        border-radius: 10px; 
         font-weight: 400; 
-        font-size: 0.95rem;
+        font-size: 0.92rem;
         cursor: pointer; 
         transition: all 0.2s; 
         white-space: nowrap; 
       }
-      .nav-btn:hover { color: #ffffff; background-color: rgba(255,255,255,0.1); }
-      .nav-btn.active { color: #ffffff; background-color: rgba(255,255,255,0.2); font-weight: 600; }
+      .nav-btn:hover { color: #ffffff; background-color: rgba(255,255,255,0.12); }
+      .nav-btn.active { color: #ffffff; background-color: rgba(255,255,255,0.22); font-weight: 600; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2); }
       
       .flat-card { 
         background: var(--card-bg); 
-        border-radius: 16px; 
+        border-radius: 18px; 
         padding: 24px; 
-        box-shadow: 0 4px 12px rgba(0,0,0,0.03); 
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04); 
         margin-bottom: 20px;
-        border: none;
+        border: 1px solid rgba(226, 232, 240, 0.8);
       }
       
+      /* Executive Dashboard Hero */
       .dash-hero {
-        background-color: var(--primary-red);
-        border-radius: 16px;
+        background: linear-gradient(135deg, #6f0c15 0%, #a11421 55%, #b91c1c 100%);
+        border-radius: 22px;
         color: white;
-        padding: 32px 40px;
+        padding: 36px 40px;
         position: relative;
         overflow: hidden;
-        box-shadow: 0 4px 12px rgba(161, 20, 33, 0.2);
+        box-shadow: 0 14px 32px rgba(161, 20, 33, 0.22);
       }
-      
+      .dash-hero::before {
+        content: "";
+        position: absolute;
+        top: -60px;
+        right: -40px;
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(212, 175, 55, 0.26) 0%, rgba(255,255,255,0) 70%);
+        pointer-events: none;
+      }
+      .dash-hero::after {
+        content: "";
+        position: absolute;
+        bottom: -80px;
+        left: 25%;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(255,255,255,0) 70%);
+        pointer-events: none;
+      }
+      .hero-chip {
+        background: rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(6px);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        color: #fff;
+        font-size: 0.78rem;
+        padding: 5px 14px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      /* Modern KPI Stat Cards */
       .stat-card {
         background: var(--card-bg); 
-        border-radius: 16px; 
-        padding: 20px 24px; 
+        border-radius: 18px; 
+        padding: 20px 22px; 
         text-align: left; 
-        box-shadow: 0 4px 12px rgba(0,0,0,0.04); 
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04); 
         height: 100%;
-        border: none;
+        border: 1px solid rgba(226, 232, 240, 0.85);
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+      .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
       }
       .stat-card.total { border-bottom: 4px solid #1e293b; }
-      .stat-card.pending { border-bottom: 4px solid #fbbf24; }
+      .stat-card.pending { border-bottom: 4px solid #f59e0b; }
       .stat-card.approved { border-bottom: 4px solid #3b82f6; }
       .stat-card.wait-return { border-bottom: 4px solid #06b6d4; }
       .stat-card.success { border-bottom: 4px solid #10b981; }
 
-      .stat-title { font-size: 0.85rem; color: #64748b; font-weight: 600; margin-bottom: 4px; }
-      .stat-value { font-size: 2.2rem; font-weight: 700; line-height: 1; margin-bottom: 4px; }
-      .stat-sub { font-size: 0.75rem; color: #94a3b8; }
+      .stat-icon-box {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+      }
+      .stat-title { font-size: 0.82rem; color: #64748b; font-weight: 600; margin-bottom: 4px; }
+      .stat-value { font-size: 2.1rem; font-weight: 700; line-height: 1.05; margin-bottom: 4px; }
+      .stat-sub { font-size: 0.74rem; color: #94a3b8; }
       
-      .bar-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-      .bar-label { font-size: 0.85rem; font-weight: 500; color: var(--text-main); width: 38%; }
-      .bar-track { background-color: #f1f5f9; height: 8px; border-radius: 8px; width: 38%; overflow: hidden; }
-      .bar-fill { height: 100%; border-radius: 8px; }
-      .bar-value { font-size: 0.85rem; font-weight: 600; color: var(--text-main); width: 24%; text-align: right; }
+      .bar-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
+      .bar-label { font-size: 0.84rem; font-weight: 500; color: var(--text-main); width: 42%; }
+      .bar-track { background-color: #f1f5f9; height: 10px; border-radius: 999px; width: 34%; overflow: hidden; }
+      .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #a11421, #e11d48); transition: width 0.5s ease; }
+      .bar-value { font-size: 0.82rem; font-weight: 600; color: var(--text-main); width: 24%; text-align: right; white-space: nowrap; }
+
+      /* Donut Chart */
+      .donut-wrap {
+        position: relative;
+        width: 168px;
+        height: 168px;
+        margin: 0 auto;
+      }
+      .donut-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      }
+
+      /* 4-Step Guide on Form Submit Page */
+      .step-guide-box {
+        background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 24px;
+      }
+      .step-pill-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 14px 16px;
+        height: 100%;
+        position: relative;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      }
+      .step-pill-card.highlight-step {
+        border-color: #fca5a5;
+        background: #fffafa;
+      }
+      .step-num {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: var(--primary-red);
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 8px;
+      }
+
+      /* Multi-image gallery preview */
+      .fb-thumb-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .fb-thumb-item {
+        position: relative;
+        width: 110px;
+        height: 110px;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        cursor: zoom-in;
+        transition: transform 0.15s;
+      }
+      .fb-thumb-item:hover {
+        transform: scale(1.03);
+        border-color: var(--primary-red);
+      }
+      .fb-thumb-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .fb-thumb-badge {
+        position: absolute;
+        bottom: 4px;
+        right: 4px;
+        background: rgba(15, 23, 42, 0.72);
+        color: #fff;
+        font-size: 0.65rem;
+        padding: 1px 6px;
+        border-radius: 6px;
+      }
 
       .tracking-header {
         background: var(--card-bg);
-        border-radius: 16px 16px 0 0;
+        border-radius: 18px 18px 0 0;
         padding: 24px 32px;
-        box-shadow: 0 -2px 10px rgba(0,0,0,0.02);
+        border: 1px solid rgba(226, 232, 240, 0.8);
+        border-bottom: none;
       }
       .tracking-body {
-        background: #f1f5f9;
+        background: #e2e8f0;
+        background: rgba(226, 232, 240, 0.55);
         padding: 20px;
-        border-radius: 0 0 16px 16px;
+        border-radius: 0 0 18px 18px;
+        border: 1px solid rgba(226, 232, 240, 0.8);
       }
       .tracking-item {
         background: #ffffff;
-        border-radius: 12px;
+        border-radius: 14px;
         padding: 16px 20px;
         margin-bottom: 12px;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
         cursor: pointer;
         transition: transform 0.2s, box-shadow 0.2s;
       }
       .tracking-item:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.07);
       }
       
       .badge-soft-warning { background: #fef3c7; color: #b45309; padding: 4px 10px; border-radius: 6px; font-weight: 500; font-size: 0.8rem; }
@@ -169,10 +317,10 @@
       .badge-soft-danger { background: #fee2e2; color: #b91c1c; padding: 4px 10px; border-radius: 6px; font-weight: 500; font-size: 0.8rem; }
       .badge-soft-secondary { background: #f1f5f9; color: #475569; padding: 4px 10px; border-radius: 6px; font-weight: 500; font-size: 0.8rem; }
 
-      .form-floating > .form-control, .form-floating > .form-select { border-radius: 8px; border: 1px solid #cbd5e1; }
+      .form-floating > .form-control, .form-floating > .form-select { border-radius: 10px; border: 1px solid #cbd5e1; }
       .form-floating > .form-control:focus, .form-floating > .form-select:focus { border-color: var(--primary-red); box-shadow: 0 0 0 3px rgba(161, 20, 33, 0.1); }
-      .search-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 16px; }
-      .item-selection-box { max-height: 350px; overflow-y: auto; background: var(--card-bg); border: 1px solid #cbd5e1; border-radius: 8px; }
+      .search-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 16px; }
+      .item-selection-box { max-height: 350px; overflow-y: auto; background: var(--card-bg); border: 1px solid #cbd5e1; border-radius: 10px; }
       .item-row { padding: 12px 16px; border-bottom: 1px solid #f1f5f9; }
       .item-row:hover { background-color: #f8fafc; }
       .qty-input { width: 80px; text-align: center; }
@@ -188,24 +336,78 @@
       .flat-table .col-center { text-align: center; }
       
       .sub-tab-btn { background: #fff; border: 1px solid #cbd5e1; color: var(--text-muted); font-weight: 500; padding: 6px 16px; border-radius: 20px; transition: all 0.2s; font-size: 0.85rem; }
-      .sub-tab-btn.active { background: #1e293b; border-color: #1e293b; color: #fff; font-weight: 600; }
+      .sub-tab-btn.active { background: #0f172a; border-color: #0f172a; color: #fff; font-weight: 600; }
 
-      .section-title { font-size: 1.1rem; font-weight: 700; color: #1e293b; margin-bottom: 1.5rem; display: flex; align-items: center; }
-      .section-dash { color: #d4af37; font-weight: bold; margin-right: 8px; font-size: 1.2rem; }
+      .section-title { font-size: 1.05rem; font-weight: 700; color: #0f172a; margin-bottom: 1.25rem; display: flex; align-items: center; }
+      .section-dash { color: var(--gold-accent); font-weight: bold; margin-right: 8px; font-size: 1.2rem; }
 
-      .rule-item { display: flex; align-items: flex-start; margin-bottom: 1rem; }
-      .rule-icon { font-size: 1.25rem; margin-right: 12px; margin-top: 2px; }
+      .rule-card {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 16px;
+        height: 100%;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .rule-icon-wrap {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.15rem;
+        flex-shrink: 0;
+      }
 
-      .svc-card{background:#fff;border-radius:16px;padding:28px;height:100%;border-top:5px solid var(--c);box-shadow:0 4px 12px rgba(0,0,0,.05);cursor:pointer;transition:transform .2s,box-shadow .2s}
-      .svc-card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.1)}
-      .svc-icon{width:56px;height:56px;border-radius:14px;background:color-mix(in srgb,var(--c) 12%,white);color:var(--c);display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:16px}
-      .svc-go{color:var(--c);font-weight:600;font-size:.9rem}
-      .svc-link{display:flex;align-items:center;gap:10px;padding:10px 14px;margin-top:10px;border:1px solid var(--border-color);border-radius:10px;color:var(--text-main);text-decoration:none;font-size:.9rem;cursor:pointer}
-      .svc-link:hover{background:#f8fafc;border-color:var(--c);color:var(--c)}
-      .req-card{background:#fff;border-radius:12px;padding:16px 20px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.04);border:1px solid #f1f5f9}
+      .svc-card {
+        background: #fff;
+        border-radius: 20px;
+        padding: 28px;
+        height: 100%;
+        border: 1px solid rgba(226, 232, 240, 0.9);
+        border-top: 5px solid var(--c);
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+        cursor: pointer;
+        transition: transform .22s, box-shadow .22s;
+        display: flex;
+        flex-direction: column;
+      }
+      .svc-card:hover { transform: translateY(-5px); box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1); }
+      .svc-icon {
+        width: 54px;
+        height: 54px;
+        border-radius: 15px;
+        background: color-mix(in srgb, var(--c) 12%, white);
+        color: var(--c);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.55rem;
+      }
+      .svc-go { color: var(--c); font-weight: 600; font-size: .9rem; margin-top: auto; padding-top: 14px; }
+      .svc-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 11px 14px;
+        margin-top: 10px;
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        color: var(--text-main);
+        text-decoration: none;
+        font-size: .88rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .svc-link:hover { background: #f8fafc; border-color: var(--c); color: var(--c); transform: translateX(2px); }
+      .req-card { background: #fff; border-radius: 14px; padding: 18px 20px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); border: 1px solid #e2e8f0; }
 
       @media (max-width: 576px) {
-        .dash-hero { padding: 24px; }
+        .dash-hero { padding: 24px 20px; }
         .tracking-item { flex-direction: column; align-items: flex-start; gap: 12px; }
         .tracking-item > div:last-child { width: 100%; justify-content: space-between; }
         .brand-title { font-size: .85rem; letter-spacing: -.2px; }
@@ -218,7 +420,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top py-2">
       <div class="container">
         <div class="d-flex align-items-center">
-          <div class="bg-white rounded-circle me-3 d-flex align-items-center justify-content-center overflow-hidden" style="width: 40px; height: 40px; padding: 2px;">
+          <div class="bg-white rounded-circle me-3 d-flex align-items-center justify-content-center overflow-hidden shadow-sm" style="width: 40px; height: 40px; padding: 2px;">
             <img src="https://i.postimg.cc/6pcYBGT4/IMG-6847.png" alt="SMST Logo" style="width: 100%; height: 100%; object-fit: contain;">
           </div>
           <div>
@@ -231,7 +433,7 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
           <div class="navbar-nav ms-auto gap-2 align-items-lg-center mt-3 mt-lg-0 py-2 py-lg-0">
-            <button class="nav-btn nav-sec d-none w-100 text-lg-start" data-sec="welfare forms consult" id="nav-hub" onclick="showPage('hub')"><i class="bi bi-grid-fill"></i> เลือกบริการ</button>
+            <button class="nav-btn nav-sec d-none w-100 text-lg-start" data-sec="welfare forms consult" id="nav-hub" onclick="showPage('hub')"><i class="bi bi-grid-fill me-1"></i> หน้าหลักบริการ</button>
             
             <!-- เมนูฝ่ายทะเบียน -->
             <button class="nav-btn nav-sec d-none w-100 text-lg-start" data-sec="forms" id="nav-fsubmit" onclick="showPage('fsubmit')">ส่งแบบฟอร์มตรวจ</button>
@@ -244,7 +446,7 @@
             <button class="nav-btn nav-sec d-none text-warning w-100 text-lg-start" data-sec="consult" id="nav-cadmin" onclick="showPage('cadmin')"><i class="bi bi-shield-lock-fill"></i> ฝ่ายผลิตฯ (Admin)</button>
             
             <!-- เมนู Welfare Center -->
-            <button class="nav-btn active w-100 text-lg-start" id="nav-dashboard" onclick="showPage('dashboard')">Welfare: หน้าแรก</button>
+            <button class="nav-btn active w-100 text-lg-start" id="nav-dashboard" onclick="showPage('dashboard')">Welfare: ภาพรวม</button>
             <button class="nav-btn w-100 text-lg-start" id="nav-stocks" onclick="showPage('stocks')">คลังอุปกรณ์</button>
             <button class="nav-btn w-100 text-lg-start" id="nav-borrow" onclick="showPage('borrow')">ขอยืมพัสดุ</button>
             <button class="nav-btn w-100 text-lg-start" id="nav-status" onclick="showPage('status')">ตรวจสอบสถานะ</button>
@@ -257,33 +459,126 @@
     <!-- Main Container -->
     <div class="container mt-4 mb-5">
       
-      <!-- PAGE: Hub -->
+      <!-- ============================================================== -->
+      <!-- PAGE: Hub (Executive Landing Dashboard)                        -->
+      <!-- ============================================================== -->
       <div id="page-hub" class="page-content">
         <div class="dash-hero mb-4">
-          <span class="badge bg-warning text-dark mb-3 rounded-pill px-3 py-1 shadow-sm"><i class="bi bi-grid-fill me-1"></i> SMST SERVICES</span>
-          <h1 class="fw-bold mb-2 text-white">ต้องการทำอะไรวันนี้?</h1>
-          <p class="mb-0 fw-light fs-6 text-white opacity-75">เลือกบริการที่ต้องการใช้งาน</p>
+          <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-4 position-relative" style="z-index: 2;">
+            <div>
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                <span class="badge bg-warning text-dark rounded-pill px-3 py-1 fw-semibold shadow-sm"><i class="bi bi-stars me-1"></i> SMST 36 SERVICES PORTAL</span>
+                <span class="hero-chip" id="hub-date-badge"><i class="bi bi-calendar3"></i> สหพันธ์นิสิตนักศึกษาแพทย์แห่งประเทศไทย</span>
+              </div>
+              <h1 class="fw-bold mb-2 text-white" style="font-size: 1.95rem;">ศูนย์บริการงานบริหารองค์กรและส่วนกลาง</h1>
+              <p class="mb-0 fw-light text-white opacity-75" style="max-width: 620px;">จัดการคำขอยืม-คืนพัสดุ ส่งตรวจแบบฟอร์ม Google Forms และติดต่อขอคำปรึกษาด้านการผลิตและการตลาดครบจบในที่เดียว</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <button class="btn btn-light text-dark fw-semibold rounded-pill px-4 py-2 shadow-sm" onclick="showPage('borrow')"><i class="bi bi-plus-circle-fill text-danger me-1"></i> ยืมพัสดุ</button>
+              <button class="btn btn-warning text-dark fw-semibold rounded-pill px-4 py-2 shadow-sm" onclick="showPage('fsubmit')"><i class="bi bi-send-check-fill me-1"></i> ส่งตรวจฟอร์ม</button>
+            </div>
+          </div>
         </div>
+
+        <!-- Unified Overview Strip -->
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-md-4">
+            <div class="stat-card total" style="cursor:pointer" onclick="showPage('dashboard')">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="stat-title">Welfare Center (ยืม-คืนพัสดุ)</div>
+                  <div class="stat-value text-dark" id="hub-w-total">-</div>
+                  <div class="stat-sub" id="hub-w-sub">กำลังโหลดข้อมูลคำขอ...</div>
+                </div>
+                <div class="stat-icon-box" style="background:#fee2e2; color:#a11421;"><i class="bi bi-box-seam-fill"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="stat-card approved" style="cursor:pointer" onclick="showPage('ftrack')">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="stat-title">ฝ่ายทะเบียน (ตรวจ Google Forms)</div>
+                  <div class="stat-value text-primary" id="hub-f-total">-</div>
+                  <div class="stat-sub" id="hub-f-sub">กำลังโหลดสถิติแบบฟอร์ม...</div>
+                </div>
+                <div class="stat-icon-box" style="background:#e0f2fe; color:#0369a1;"><i class="bi bi-journal-check"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="stat-card pending" style="cursor:pointer" onclick="showPage('ctrack')">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="stat-title">ฝ่ายการผลิตและการตลาด</div>
+                  <div class="stat-value text-warning" id="hub-c-total">-</div>
+                  <div class="stat-sub" id="hub-c-sub">กำลังโหลดข้อมูลคำขอปรึกษา...</div>
+                </div>
+                <div class="stat-icon-box" style="background:#fef3c7; color:#b45309;"><i class="bi bi-lightbulb-fill"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Service Cards -->
         <div class="row g-4">
-          <div class="col-12 col-lg-4"><div class="svc-card" style="--c:#a11421" onclick="showPage('dashboard')">
-            <div class="svc-icon"><i class="bi bi-box-seam"></i></div>
-            <h5 class="fw-bold">Welfare Center</h5>
-            <p class="text-muted small">ขอยืม-คืนพัสดุ ตรวจสอบคลังอุปกรณ์ และติดตามสถานะคำขอ</p>
-            <span class="svc-go">เข้าใช้งาน <i class="bi bi-arrow-right"></i></span>
-          </div></div>
-          <div class="col-12 col-lg-4"><div class="svc-card" style="--c:#0369a1;cursor:default">
-            <div class="svc-icon"><i class="bi bi-journal-check"></i></div>
-            <h5 class="fw-bold">ฝ่ายทะเบียน</h5>
-            <a class="svc-link" href="https://drive.google.com/drive/folders/1laQtHjNuPIntXYZqweVOyAr04jkWTXgN?usp=drive_link" target="_blank" rel="noopener"><i class="bi bi-folder2-open"></i> Form Templates</a>
-            <a class="svc-link" onclick="showPage('fsubmit')"><i class="bi bi-send-check"></i> ระบบส่งตรวจ Google Forms</a>
-            <a class="svc-link" href="https://script.google.com/macros/s/AKfycbw0XOP9518mTdsDTIk91aaCABMg9h_1-ivVOWEqjKq5BTdn_p_Mjp7e5qVEd9BpzcXx/exec" target="_blank" rel="noopener"><i class="bi bi-award"></i> ระบบค้นหาเกียรติบัตร</a>
-          </div></div>
-          <div class="col-12 col-lg-4"><div class="svc-card" style="--c:#b45309" onclick="showPage('consult')">
-            <div class="svc-icon"><i class="bi bi-lightbulb"></i></div>
-            <h5 class="fw-bold">ฝ่ายการผลิตและการตลาด</h5>
-            <p class="text-muted small">ขอคำปรึกษา วางแผน และประสานงานการผลิตสินค้าเพื่อจำหน่าย</p>
-            <span class="svc-go">ติดต่อขอคำปรึกษา <i class="bi bi-arrow-right"></i></span>
-          </div></div>
+          <div class="col-12 col-lg-4">
+            <div class="svc-card" style="--c:#a11421" onclick="showPage('dashboard')">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="svc-icon"><i class="bi bi-box-seam"></i></div>
+                <span class="badge rounded-pill bg-danger-subtle text-danger border border-danger-subtle px-3 py-1">บริหารองค์กร</span>
+              </div>
+              <h5 class="fw-bold mb-1">Welfare Center</h5>
+              <p class="text-muted small mb-3">ตรวจสอบสต๊อกคลังอุปกรณ์ส่วนกลางและ Merchandise ทำเรื่องขอยืม-คืนพัสดุ และเซ็นรับ-ส่งคืนออนไลน์</p>
+              <div class="d-flex flex-wrap gap-2 mb-2">
+                <span class="badge bg-light text-dark border" onclick="event.stopPropagation(); showPage('stocks')"><i class="bi bi-boxes me-1"></i>ดูคลังอุปกรณ์</span>
+                <span class="badge bg-light text-dark border" onclick="event.stopPropagation(); showPage('status')"><i class="bi bi-search me-1"></i>เช็กสถานะยืม</span>
+              </div>
+              <span class="svc-go">เข้าสู่หน้า Dashboard คลังพัสดุ <i class="bi bi-arrow-right"></i></span>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-4">
+            <div class="svc-card" style="--c:#0369a1; cursor:default">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="svc-icon"><i class="bi bi-journal-check"></i></div>
+                <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle px-3 py-1">ฝ่ายทะเบียน</span>
+              </div>
+              <h5 class="fw-bold mb-1">บริการฝ่ายทะเบียน</h5>
+              <p class="text-muted small mb-2">ดาวน์โหลดเทมเพลตมาตรฐาน ส่งตรวจ Google Forms ล่วงหน้าอย่างน้อย 5 วัน และค้นหาเกียรติบัตร</p>
+              <a class="svc-link" href="https://drive.google.com/drive/folders/1laQtHjNuPIntXYZqweVOyAr04jkWTXgN?usp=drive_link" target="_blank" rel="noopener">
+                <span><i class="bi bi-folder2-open text-primary me-2"></i>Form Templates</span>
+                <i class="bi bi-box-arrow-up-right text-muted small"></i>
+              </a>
+              <a class="svc-link" onclick="showPage('fsubmit')">
+                <span><i class="bi bi-send-check text-primary me-2"></i>ส่งตรวจ Google Forms</span>
+                <i class="bi bi-chevron-right text-muted small"></i>
+              </a>
+              <a class="svc-link" onclick="showPage('ftrack')">
+                <span><i class="bi bi-arrow-repeat text-primary me-2"></i>ติดตามผล / กดส่งแก้ไข (Resubmit)</span>
+                <i class="bi bi-chevron-right text-muted small"></i>
+              </a>
+              <a class="svc-link" href="https://script.google.com/macros/s/AKfycbw0XOP9518mTdsDTIk91aaCABMg9h_1-ivVOWEqjKq5BTdn_p_Mjp7e5qVEd9BpzcXx/exec" target="_blank" rel="noopener">
+                <span><i class="bi bi-award text-primary me-2"></i>ระบบค้นหาเกียรติบัตร</span>
+                <i class="bi bi-box-arrow-up-right text-muted small"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-4">
+            <div class="svc-card" style="--c:#b45309" onclick="showPage('consult')">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="svc-icon"><i class="bi bi-lightbulb"></i></div>
+                <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-1">ผลิตและการตลาด</span>
+              </div>
+              <h5 class="fw-bold mb-1">ฝ่ายการผลิตและการตลาด</h5>
+              <p class="text-muted small mb-3">ช่องทางกลางสำหรับโครงการที่มีแผนผลิตสินค้าหรือของที่ระลึกจำหน่าย เพื่อขอคำปรึกษา วางแผน และประสานงาน</p>
+              <div class="d-flex flex-wrap gap-2 mb-2">
+                <span class="badge bg-light text-dark border" onclick="event.stopPropagation(); showPage('ctrack')"><i class="bi bi-clock-history me-1"></i>ติดตามสถานะคำขอ</span>
+              </div>
+              <span class="svc-go">ติดต่อขอคำปรึกษา <i class="bi bi-arrow-right"></i></span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -291,18 +586,57 @@
       <!-- SERVICE 2: ฝ่ายทะเบียน (ส่งตรวจ Google Forms)                   -->
       <!-- ============================================================== -->
       <div id="page-fsubmit" class="page-content d-none">
-        <div class="flat-card mx-auto" style="max-width: 800px;">
+        <div class="flat-card mx-auto" style="max-width: 860px;">
           <div class="text-center mb-4 pb-3 border-bottom">
+            <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle rounded-pill px-3 py-1 mb-2">REGISTRAR FORM REVIEW</span>
             <h4 class="fw-bold mb-1">ส่งตรวจ Google Forms</h4>
-            <p class="text-muted small mb-0">ระบบกลางสำหรับการส่ง Google Forms ให้ฝ่ายทะเบียนตรวจสอบความถูกต้องและความเหมาะสมก่อนนำไปใช้งาน</p>
+            <p class="text-muted small mb-0">ระบบกลางสำหรับการส่ง Google Forms ให้ฝ่ายทะเบียนตรวจสอบความถูกต้องก่อนนำไปใช้งาน</p>
           </div>
-          <div class="alert alert-light border small mb-4">
-            <i class="bi bi-info-circle text-primary me-2"></i><strong>ระเบียบการส่งแบบฟอร์ม:</strong> ส่งแบบฟอร์มให้ฝ่ายทะเบียนตรวจสอบ<strong>ล่วงหน้าอย่างน้อย 5 วัน</strong>ก่อนวันใช้งานจริง เพื่อเผื่อเวลาสำหรับการแก้ไขตามข้อเสนอแนะจากฝ่ายทะเบียนก่อนนำไปใช้งาน
+
+          <!-- สรุปขั้นตอน 1-2-3-4 แบบเข้าใจง่าย -->
+          <div class="step-guide-box">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+              <div class="fw-bold text-dark"><i class="bi bi-signpost-split-fill text-danger me-2"></i>ขั้นตอนการใช้งานระบบส่งตรวจฟอร์ม (4 ขั้นตอน)</div>
+              <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="showPage('ftrack')">
+                <i class="bi bi-search me-1"></i> เคยส่งแล้ว? ไปหน้าติดตามสถานะ
+              </button>
+            </div>
+            <div class="row g-2">
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="step-pill-card">
+                  <div class="step-num">1</div>
+                  <div class="fw-bold small mb-1">ส่งลิงก์ล่วงหน้า 5 วัน</div>
+                  <div class="text-muted" style="font-size:0.78rem;">กรอกข้อมูลและแนบลิงก์ Google Form ล่วงหน้า<strong>อย่างน้อย 5 วัน</strong> ระบบจะส่งรหัสคำขอให้ทางอีเมล</div>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="step-pill-card">
+                  <div class="step-num">2</div>
+                  <div class="fw-bold small mb-1">รอฝ่ายทะเบียนตรวจ</div>
+                  <div class="text-muted" style="font-size:0.78rem;">เจ้าหน้าที่รับเรื่องและตรวจสอบ หากต้องปรับแก้ ระบบจะส่งอีเมลแจ้งพร้อมรูปภาพฟีดแบค</div>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="step-pill-card highlight-step">
+                  <div class="step-num">3</div>
+                  <div class="fw-bold small text-danger mb-1">แก้แล้วต้องกดส่งซ้ำในเว็บ</div>
+                  <div class="text-muted" style="font-size:0.78rem;">หลังแก้ฟอร์มเสร็จ <strong>ให้เข้าเว็บนี้ &gt; เมนู "ติดตามสถานะ" &gt; กรอกอีเมล &gt; กดปุ่ม "แก้ไขเรียบร้อยแล้ว / Resubmit"</strong></div>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="step-pill-card highlight-step">
+                  <div class="step-num">4</div>
+                  <div class="fw-bold small text-danger mb-1">รออีเมลยืนยันผ่านเท่านั้น</div>
+                  <div class="text-muted" style="font-size:0.78rem;"><strong>ต้องได้รับอีเมลยืนยันว่าผ่านการตรวจสอบแล้วเท่านั้น</strong> จึงจะนำไปใช้ได้ <strong>หากยังไม่ยืนยัน ห้ามเอาฟอร์มออกไปใช้เด็ดขาด</strong></div>
+                </div>
+              </div>
+            </div>
           </div>
+
           <form id="fform" onsubmit="handleFormReview(event)">
             <div class="row g-3">
               <div class="col-12 col-md-6"><div class="form-floating"><input class="form-control" id="f-name" placeholder="." required><label>ชื่อ-นามสกุล</label></div></div>
-              <div class="col-12 col-md-6"><div class="form-floating"><input type="email" class="form-control" id="f-email" placeholder="." required><label>อีเมลสำหรับติดต่อ</label></div></div>
+              <div class="col-12 col-md-6"><div class="form-floating"><input type="email" class="form-control" id="f-email" placeholder="." required><label>อีเมลสำหรับติดต่อ (ใช้เช็กสถานะ)</label></div></div>
               <div class="col-12 col-md-6"><div class="form-floating"><input class="form-control" id="f-line" placeholder="."><label>Line ID</label></div></div>
               <div class="col-12 col-md-6"><div class="form-floating"><select class="form-select dept-select" id="f-dept" onchange="toggleOther(this,'f-dept-other')" required></select><label>สังกัด / ฝ่าย</label></div></div>
               <div class="col-12 d-none" id="f-dept-other"><input class="form-control" id="f-dept-other-v" placeholder="ระบุโครงการ/สังกัด"></div>
@@ -326,13 +660,14 @@
           <div class="col-6 col-md"><div class="stat-card pending"><div class="stat-title">รอรับเรื่อง</div><div class="stat-value text-warning" id="fs-pending">0</div></div></div>
           <div class="col-6 col-md"><div class="stat-card approved"><div class="stat-title">ระหว่างตรวจสอบ</div><div class="stat-value text-primary" id="fs-reviewing">0</div></div></div>
           <div class="col-6 col-md"><div class="stat-card wait-return"><div class="stat-title">ต้องแก้ไข</div><div class="stat-value text-info" id="fs-revision">0</div></div></div>
-          <div class="col-12 col-md"><div class="stat-card success"><div class="stat-title">เสร็จสิ้น</div><div class="stat-value text-success" id="fs-done">0</div></div></div>
+          <div class="col-12 col-md"><div class="stat-card success"><div class="stat-title">ผ่านการตรวจสอบ</div><div class="stat-value text-success" id="fs-done">0</div></div></div>
         </div>
         <div class="flat-card">
-          <h5 class="fw-bold mb-3">ตรวจสอบคำขอของคุณ</h5>
+          <h5 class="fw-bold mb-1">ตรวจสอบคำขอและส่งยืนยันการแก้ไข (Resubmit)</h5>
+          <p class="text-muted small mb-3">กรอกอีเมลที่ใช้ส่งแบบฟอร์ม หากแก้ไขตามฟีดแบคเรียบร้อยแล้ว ให้กดปุ่ม <strong>"แก้ไขเรียบร้อยแล้ว / Resubmit for Review"</strong> ในรายการด้านล่าง</p>
           <div class="input-group mb-3">
             <input type="email" class="form-control" id="ft-email" placeholder="กรอกอีเมลที่ใช้ส่งแบบฟอร์ม" onkeydown="if(event.key==='Enter')lookupForms()">
-            <button class="btn btn-primary" onclick="lookupForms()">ค้นหา</button>
+            <button class="btn btn-primary px-4" onclick="lookupForms()">ค้นหา</button>
           </div>
           <div id="ft-list"><div class="text-center py-4 text-muted small">กรอกอีเมลเพื่อดูสถานะคำขอ</div></div>
         </div>
@@ -376,6 +711,7 @@
       <div id="page-consult" class="page-content d-none">
         <div class="flat-card mx-auto" style="max-width: 800px;">
           <div class="text-center mb-4 pb-3 border-bottom">
+            <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-3 py-1 mb-2">PRODUCTION & MARKETING</span>
             <h4 class="fw-bold mb-1">ขอคำปรึกษาด้านการผลิตและการตลาด</h4>
             <p class="text-muted small mb-0">ช่องทางกลางสำหรับโครงการหรือฝ่ายต่าง ๆ ที่มีแผนจะผลิตสินค้าเพื่อจำหน่าย</p>
           </div>
@@ -403,7 +739,7 @@
           <p class="text-muted small mb-3">กรอกอีเมลที่ใช้ส่งคำขอเพื่อดูผู้รับผิดชอบและคำแนะนำจากทีมงาน</p>
           <div class="input-group mb-3">
             <input type="email" class="form-control" id="ct-email" placeholder="กรอกอีเมลติดต่อของคุณ" onkeydown="if(event.key==='Enter')lookupConsults()">
-            <button class="btn btn-primary" onclick="lookupConsults()">ค้นหา</button>
+            <button class="btn btn-primary px-4" onclick="lookupConsults()">ค้นหา</button>
           </div>
           <div id="ct-list"><div class="text-center py-4 text-muted small">กรอกอีเมลเพื่อดูสถานะคำขอ</div></div>
         </div>
@@ -440,42 +776,146 @@
       </div>
 
       <!-- ============================================================== -->
-      <!-- SERVICE 1: Welfare Center (หน้าแรก / คลัง / ยืม / สถานะ / Admin)  -->
+      <!-- SERVICE 1: Welfare Center (Redesigned Inventory Dashboard)     -->
       <!-- ============================================================== -->
       <div id="page-dashboard" class="page-content d-none">
         <div class="dash-hero mb-4">
-          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center position-relative" style="z-index: 2;">
+          <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-4 position-relative" style="z-index: 2;">
             <div>
-              <span class="badge bg-warning text-dark mb-3 rounded-pill px-3 py-1 shadow-sm"><i class="bi bi-star-fill me-1"></i> SMST36 WELFARE CENTER</span>
-              <h1 class="fw-bold mb-2 text-white">Inventory Dashboard</h1>
-              <p class="mb-0 fw-light fs-6 text-white opacity-75">ระบบบริหารจัดการคลังอุปกรณ์ส่วนกลาง สำหรับทำเรื่องขอยืม-คืน และตรวจสอบสถานะ</p>
+              <span class="badge bg-warning text-dark mb-3 rounded-pill px-3 py-1 fw-semibold shadow-sm"><i class="bi bi-star-fill me-1"></i> SMST36 WELFARE CENTER</span>
+              <h1 class="fw-bold mb-2 text-white">Inventory & Borrowing Dashboard</h1>
+              <p class="mb-3 fw-light fs-6 text-white opacity-75">ระบบบริหารจัดการคลังอุปกรณ์ส่วนกลาง สำหรับทำเรื่องขอยืม-คืน และติดตามสถานะ</p>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-light text-dark fw-semibold rounded-pill px-4 py-2 shadow-sm" onclick="showPage('borrow')"><i class="bi bi-plus-circle-fill text-danger me-1"></i> ทำเรื่องขอยืมพัสดุ</button>
+                <button class="btn btn-outline-light rounded-pill px-3 py-2" onclick="showPage('stocks')"><i class="bi bi-box-seam me-1"></i> เช็กสต๊อกคลังอุปกรณ์</button>
+                <button class="btn btn-outline-light rounded-pill px-3 py-2" onclick="showPage('status')"><i class="bi bi-clipboard-check me-1"></i> ติดตาม/แจ้งคืน</button>
+              </div>
             </div>
-            <div class="mt-4 mt-md-0 d-none d-md-block">
-              <img src="https://i.postimg.cc/6pcYBGT4/IMG-6847.png" alt="Logo" class="rounded-circle shadow-sm" style="width: 90px; height: 90px; object-fit: cover; background-color: white;">
+            <div class="d-none d-lg-block">
+              <div class="bg-white rounded-circle p-2 shadow" style="width: 100px; height: 100px;">
+                <img src="https://i.postimg.cc/6pcYBGT4/IMG-6847.png" alt="Logo" class="rounded-circle w-100 h-100" style="object-fit: cover;">
+              </div>
             </div>
           </div>
         </div>
 
+        <!-- 5 KPI Cards -->
         <div class="row g-3 mb-4">
-          <div class="col-6 col-md-4"><div class="stat-card total"><div class="stat-title">คำขอทั้งหมด</div><div class="stat-value text-dark" id="kpi-total">0</div><div class="stat-sub">รายการ</div></div></div>
-          <div class="col-6 col-md-4"><div class="stat-card pending"><div class="stat-title">รอตรวจสอบ</div><div class="stat-value text-warning" id="kpi-pending">0</div><div class="stat-sub">รายการ</div></div></div>
-          <div class="col-6 col-md-4"><div class="stat-card approved"><div class="stat-title">อนุมัติ (รอรับของ)</div><div class="stat-value text-primary" id="kpi-approved">0</div><div class="stat-sub">รายการ</div></div></div>
-          <div class="col-6 col-md-6"><div class="stat-card wait-return"><div class="stat-title">รอการส่งคืน</div><div class="stat-value text-info" id="kpi-waiting-return">0</div><div class="stat-sub">รายการ</div></div></div>
-          <div class="col-12 col-md-6"><div class="stat-card success"><div class="stat-title">เสร็จสิ้น/คืนสำเร็จ</div><div class="stat-value text-success" id="kpi-returned">0</div><div class="stat-sub">รายการ</div></div></div>
+          <div class="col-6 col-md-4 col-xl">
+            <div class="stat-card total">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="stat-title">คำขอทั้งหมด</div>
+                  <div class="stat-value text-dark" id="kpi-total">0</div>
+                  <div class="stat-sub" id="kpi-stock-count">คลังพัสดุทั้งหมด</div>
+                </div>
+                <div class="stat-icon-box" style="background:#f1f5f9; color:#0f172a;"><i class="bi bi-layers-fill"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-xl">
+            <div class="stat-card pending">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="stat-title">รอตรวจสอบ</div>
+                  <div class="stat-value text-warning" id="kpi-pending">0</div>
+                  <div class="stat-sub" id="kpi-pending-pct">0% ของทั้งหมด</div>
+                </div>
+                <div class="stat-icon-box" style="background:#fef3c7; color:#b45309;"><i class="bi bi-hourglass-split"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-xl">
+            <div class="stat-card approved">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="stat-title">อนุมัติ (รอรับของ)</div>
+                  <div class="stat-value text-primary" id="kpi-approved">0</div>
+                  <div class="stat-sub" id="kpi-approved-pct">0% ของทั้งหมด</div>
+                </div>
+                <div class="stat-icon-box" style="background:#dbeafe; color:#1d4ed8;"><i class="bi bi-check2-circle"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-6 col-xl">
+            <div class="stat-card wait-return">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="stat-title">รอการส่งคืน</div>
+                  <div class="stat-value text-info" id="kpi-waiting-return">0</div>
+                  <div class="stat-sub" id="kpi-return-pct">0% ของทั้งหมด</div>
+                </div>
+                <div class="stat-icon-box" style="background:#cffafe; color:#0e7490;"><i class="bi bi-arrow-return-left"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xl">
+            <div class="stat-card success">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="stat-title">เสร็จสิ้น/คืนสำเร็จ</div>
+                  <div class="stat-value text-success" id="kpi-returned">0</div>
+                  <div class="stat-sub" id="kpi-returned-pct">0% ของทั้งหมด</div>
+                </div>
+                <div class="stat-icon-box" style="background:#dcfce7; color:#15803d;"><i class="bi bi-patch-check-fill"></i></div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="flat-card">
-          <div class="section-title"><span class="section-dash">—</span> ภาพรวมตามโครงการที่ยืม</div>
-          <div id="status-bars-container"><div class="text-start py-3 text-muted small">ยังไม่มีข้อมูลคำขอในระบบ</div></div>
+        <!-- Visual Analytics Row -->
+        <div class="row g-4 mb-4">
+          <div class="col-12 col-lg-5">
+            <div class="flat-card h-100 mb-0">
+              <div class="section-title"><span class="section-dash">—</span> สัดส่วนสถานะคำขอยืม</div>
+              <div id="status-donut-container" class="py-2">
+                <div class="text-center py-4 text-muted small">กำลังประมวลผลกราฟ...</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-7">
+            <div class="flat-card h-100 mb-0">
+              <div class="section-title"><span class="section-dash">—</span> ภาพรวมการยืมแยกตามโครงการ</div>
+              <div id="status-bars-container"><div class="text-start py-3 text-muted small">ยังไม่มีข้อมูลคำขอในระบบ</div></div>
+            </div>
+          </div>
         </div>
         
+        <!-- Rules Grid -->
         <div class="flat-card">
-          <div class="section-title"><span class="section-dash">—</span> ระเบียบการยืม-คืนพัสดุ</div>
-          <div class="rule-item"><div class="rule-icon text-primary"><i class="bi bi-calendar"></i></div><div><div class="fw-bold text-dark">ระยะเวลาทำเรื่องขอยืม</div><div class="small text-muted">กรุณาทำเรื่องล่วงหน้าอย่างน้อย <strong>1 สัปดาห์ (กทม.)</strong> และ <strong>2 สัปดาห์ (ต่างจังหวัด)</strong> ก่อนวันใช้งานจริง</div></div></div>
-          <div class="rule-item"><div class="rule-icon text-primary"><i class="bi bi-truck"></i></div><div><div class="fw-bold text-dark">การรับ-ส่งพัสดุ</div><div class="small text-muted">ผู้ยืมต้องมารับพัสดุเองเป็นหลัก กรณีจำเป็นต้องจัดส่ง <strong>โครงการต้องรับผิดชอบค่าจัดส่งเอง</strong> (ส่วนกลางไม่มีงบส่วนนี้ โปรดปรึกษาการเงินโครงการ)</div></div></div>
-          <div class="rule-item"><div class="rule-icon text-secondary"><i class="bi bi-clock"></i></div><div><div class="fw-bold text-dark">รอบการตรวจสอบ</div><div class="small text-muted">แอดมินจะตรวจสอบและอนุมัติในเวลา 12:00 น. และ 18:00 น. ของทุกวัน</div></div></div>
-          <div class="rule-item"><div class="rule-icon text-success"><i class="bi bi-box-arrow-in-left"></i></div><div><div class="fw-bold text-dark">การคืนพัสดุ</div><div class="small text-muted">พัสดุที่ระบุว่า "ต้องคืน" <strong>ให้ส่งคืนภายใน 7 วันหลังเสร็จสิ้นงาน</strong> พร้อมแนบรูปยืนยันเข้าระบบ</div></div></div>
-          <div class="rule-item"><div class="rule-icon text-warning"><i class="bi bi-shield-check"></i></div><div><div class="fw-bold text-dark">ติดต่อแอดมิน</div><div class="small text-muted">มีปัญหาการใช้งาน/ติดตามของ ติดต่อฝ่ายบริหารองค์กร</div></div></div>
+          <div class="section-title"><span class="section-dash">—</span> ระเบียบและข้อตกลงการยืม-คืนพัสดุ</div>
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <div class="rule-card">
+                <div class="rule-icon-wrap" style="background:#dbeafe; color:#1d4ed8;"><i class="bi bi-calendar-event"></i></div>
+                <div><div class="fw-bold text-dark small">ระยะเวลาทำเรื่องขอยืมล่วงหน้า</div><div class="small text-muted">ทำเรื่องล่วงหน้าอย่างน้อย <strong>1 สัปดาห์ (กทม.)</strong> และ <strong>2 สัปดาห์ (ต่างจังหวัด)</strong> ก่อนวันใช้งานจริง</div></div>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="rule-card">
+                <div class="rule-icon-wrap" style="background:#fef3c7; color:#b45309;"><i class="bi bi-truck"></i></div>
+                <div><div class="fw-bold text-dark small">การรับ-ส่งพัสดุ</div><div class="small text-muted">ผู้ยืมมารับพัสดุเองเป็นหลัก กรณีจำเป็นต้องจัดส่ง <strong>โครงการต้องรับผิดชอบค่าจัดส่งเอง</strong> (โปรดปรึกษาการเงินโครงการ)</div></div>
+              </div>
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="rule-card">
+                <div class="rule-icon-wrap" style="background:#f1f5f9; color:#334155;"><i class="bi bi-clock-history"></i></div>
+                <div><div class="fw-bold text-dark small">รอบการตรวจสอบ</div><div class="small text-muted">แอดมินตรวจสอบและอนุมัติเวลา <strong>12:00 น. และ 18:00 น.</strong> ของทุกวัน</div></div>
+              </div>
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="rule-card">
+                <div class="rule-icon-wrap" style="background:#dcfce7; color:#15803d;"><i class="bi bi-box-arrow-in-left"></i></div>
+                <div><div class="fw-bold text-dark small">กำหนดการคืนพัสดุ</div><div class="small text-muted">รายการ "ต้องคืน" <strong>ส่งคืนภายใน 7 วันหลังเสร็จสิ้นงาน</strong> พร้อมแนบรูปยืนยันเข้าระบบ</div></div>
+              </div>
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="rule-card">
+                <div class="rule-icon-wrap" style="background:#fee2e2; color:#a11421;"><i class="bi bi-headset"></i></div>
+                <div><div class="fw-bold text-dark small">ติดต่อประสานงาน</div><div class="small text-muted">มีปัญหาการใช้งานหรือติดตามพัสดุ ติดต่อฝ่ายบริหารองค์กร</div></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -490,7 +930,7 @@
                 <a href="https://docs.google.com/spreadsheets/d/16FywWkEg2LPsXxcj_1mWQIms3i6HvJlzVTN5pEA4uVs/edit" target="_blank" class="btn btn-sm btn-outline-success rounded-pill px-3 shadow-sm" style="font-size: 0.8rem;">
                   <i class="bi bi-file-earmark-spreadsheet me-1"></i> ชีทคลังกลาง
                 </a>
-                <a href="https://docs.google.com/spreadsheets/d/1J1emrCvTx7kpu3Gtf3ETl30GGC2F3ovCbiTj2zxCZck/edit" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill px-3 shadow-sm" style="font-size: 0.8rem;">
+                <a href="https://docs.google.com/spreadsheets/d/1J1emrCvTx7kpu3Gtf3ET130GGC2F3ovCbiTj2zxCZck/edit" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill px-3 shadow-sm" style="font-size: 0.8rem;">
                   <i class="bi bi-file-earmark-spreadsheet me-1"></i> ชีท Merchandise
                 </a>
               </div>
@@ -656,6 +1096,11 @@
       document.addEventListener("DOMContentLoaded", function() {
         loadAllData();
         initSignature();
+        const dBadge = document.getElementById('hub-date-badge');
+        if (dBadge) {
+          const thDate = new Date().toLocaleDateString('th-TH', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
+          dBadge.innerHTML = `<i class="bi bi-calendar3"></i> ${thDate}`;
+        }
       });
 
       function initSignature() {
@@ -752,8 +1197,8 @@
       function toggleOther(sel, id) { document.getElementById(id).classList.toggle('d-none', sel.value !== 'อื่นๆ'); }
       function pick(selId, otherId) { const v = document.getElementById(selId).value; return v === 'อื่นๆ' ? 'อื่นๆ: ' + document.getElementById(otherId).value.trim() : v; }
 
-      // ย่อรูปให้เหมาะกับทั้งอีเมลและการเก็บในชีท (<= 48KB)
-      function readFileData(file, cb) {
+      // ย่อรูปเดี่ยว
+      function readFileData(file, cb, maxDim = 800, quality = 0.65) {
         if (!file) return cb('');
         const rd = new FileReader();
         rd.onload = e => {
@@ -763,16 +1208,74 @@
           }
           const img = new Image();
           img.onload = () => {
-            const k = Math.min(1, 800 / Math.max(img.width, img.height));
+            const k = Math.min(1, maxDim / Math.max(img.width, img.height));
             const c = document.createElement('canvas');
             c.width = Math.round(img.width * k);
             c.height = Math.round(img.height * k);
             c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-            cb(c.toDataURL('image/jpeg', 0.65));
+            cb(c.toDataURL('image/jpeg', quality));
           };
           img.src = e.target.result;
         };
         rd.readAsDataURL(file);
+      }
+
+      // อ่านและย่อรูปหลายรูปพร้อมกัน (รองรับอัปโหลดมากกว่า 1 รูป)
+      function readMultipleFilesData(fileList, cb) {
+        const files = Array.from(fileList || []);
+        if (!files.length) return cb([]);
+        if (files.length > 6) {
+          Swal.fire('เลือกไฟล์มากเกินไป', 'กรุณาเลือกไม่เกิน 6 รูปต่อครั้ง', 'warning');
+          return cb(null);
+        }
+        const maxDim  = files.length > 2 ? 640 : (files.length > 1 ? 720 : 800);
+        const quality = files.length > 2 ? 0.52 : (files.length > 1 ? 0.60 : 0.68);
+        Promise.all(files.map(f => new Promise(resolve => readFileData(f, resolve, maxDim, quality))))
+          .then(res => {
+            if (res.some(x => x === null)) return cb(null);
+            cb(res.filter(Boolean));
+          });
+      }
+
+      // แปลงค่า FeedbackFile จากชีท (รองรับทั้งรูปเดียวและ JSON array หลายรูป)
+      function parseFeedbackImages(raw) {
+        if (!raw) return [];
+        const s = String(raw).trim();
+        if (s.startsWith('[')) {
+          try {
+            const arr = JSON.parse(s);
+            return Array.isArray(arr) ? arr.filter(u => String(u).startsWith('data:image/')) : [];
+          } catch (e) { return []; }
+        }
+        if (s.startsWith('data:image/')) return [s];
+        return [];
+      }
+
+      function previewImageModal(src, caption) {
+        Swal.fire({
+          imageUrl: src,
+          imageAlt: caption || 'ภาพประกอบ',
+          text: caption || '',
+          width: 760,
+          confirmButtonText: 'ปิด',
+          confirmButtonColor: '#1e293b'
+        });
+      }
+
+      function renderFeedbackGallery(raw) {
+        const imgs = parseFeedbackImages(raw);
+        if (imgs.length) {
+          return `<div class="fb-thumb-grid">` + imgs.map((src, i) => `
+            <div class="fb-thumb-item" onclick="previewImageModal('${src}', 'รูปฟีดแบคที่ ${i + 1} / ${imgs.length}')" title="คลิกเพื่อขยาย">
+              <img src="${src}" alt="Feedback ${i + 1}">
+              <span class="fb-thumb-badge"><i class="bi bi-zoom-in"></i> ${i + 1}/${imgs.length}</span>
+            </div>
+          `).join('') + `</div>`;
+        }
+        if (raw) {
+          return `<div class="small text-muted mt-2"><i class="bi bi-paperclip"></i> ${esc(raw)}</div>`;
+        }
+        return '';
       }
 
       function fBadge(s) {
@@ -802,9 +1305,24 @@
           document.getElementById('ct-email').value = savedEmail;
         } catch (e) {}
         showPage('hub');
+        loadHubSummary();
       });
 
-      // ---- ระบบยืนยันตัวตนแอดมินกลาง (ใช้ร่วมกันทุกฝ่าย) ----
+      function loadHubSummary() {
+        google.script.run.withSuccessHandler(s => {
+          if (!s) return;
+          if (s.forms) {
+            document.getElementById('hub-f-total').innerText = s.forms.total;
+            document.getElementById('hub-f-sub').innerText = `รอตรวจ/แก้ไข ${s.forms.pending + s.forms.reviewing + s.forms.revision} · ผ่านแล้ว ${s.forms.done}`;
+          }
+          if (s.consult) {
+            document.getElementById('hub-c-total').innerText = s.consult.total;
+            document.getElementById('hub-c-sub').innerText = `กำลังดูแล ${s.consult.active} · เสร็จสิ้น ${s.consult.done}`;
+          }
+        }).getPublicSummary();
+      }
+
+      // ---- ระบบยืนยันตัวตนแอดมินกลาง ----
       function ensureAdmin(cb, stay, scope = 'all', title = 'เข้าสู่ระบบแอดมิน') {
         if (window.ADMIN_KEY) {
           google.script.run.withSuccessHandler(ok => {
@@ -826,7 +1344,6 @@
           window.ADMIN_KEY = r.value;
           google.script.run.withSuccessHandler(ok => {
             if (ok) {
-              // ปลดล็อกหน้า Welfare Admin ด้วยอัตโนมัติถ้าล็อกอินสำเร็จ
               const lb = document.getElementById('admin-login-box');
               const pb = document.getElementById('admin-panel-box');
               if (lb && pb) { lb.classList.add('d-none'); pb.classList.remove('d-none'); }
@@ -852,11 +1369,25 @@
             sendBusy(btn, false, 'ส่งให้ฝ่ายทะเบียนตรวจสอบ');
             if (!res.success) return Swal.fire('ผิดพลาด', res.message, 'error');
             try { localStorage.setItem('smstEmail', email); } catch (e) {}
-            Swal.fire({ icon: 'success', title: 'ส่งเรียบร้อย', text: 'รหัสคำขอ ' + res.id + ' (ส่งอีเมลยืนยันแล้ว)', confirmButtonColor: '#10b981' });
+            Swal.fire({
+              icon: 'success',
+              title: 'ส่งแบบฟอร์มเรียบร้อย',
+              html: `<div class="small text-start">
+                <div class="mb-2">รหัสคำขอของคุณคือ <strong class="text-primary">${esc(res.id)}</strong> (ส่งอีเมลยืนยันแล้ว)</div>
+                <div class="alert alert-warning mb-0 py-2 px-3">
+                  <strong>ข้อสำคัญ:</strong><br>
+                  • หากมีการแจ้งแก้ไข หลังแก้เสร็จต้องกลับมาที่เมนู <strong>"ติดตามสถานะ"</strong> เพื่อกดปุ่ม Resubmit<br>
+                  • <strong>ห้ามนำฟอร์มออกไปใช้งาน</strong> จนกว่าจะได้รับอีเมลยืนยันว่าผ่านการตรวจสอบแล้วเท่านั้น
+                </div>
+              </div>`,
+              confirmButtonText: 'รับทราบ / ไปหน้าติดตามสถานะ',
+              confirmButtonColor: '#a11421'
+            });
             document.getElementById('fform').reset();
             document.getElementById('ft-email').value = email;
             showPage('ftrack');
             lookupForms();
+            loadHubSummary();
           }).withFailureHandler(err => { sendBusy(btn, false, 'ส่งให้ฝ่ายทะเบียนตรวจสอบ'); Swal.fire('ผิดพลาด', err.message, 'error'); })
           .submitFormReview({
             name: v('f-name'), email: email, line: v('f-line'), dept: pick('f-dept', 'f-dept-other-v'),
@@ -888,9 +1419,7 @@
         box.innerHTML = '<div class="text-center py-4 text-muted">กำลังโหลด...</div>';
         google.script.run.withSuccessHandler(list => {
           box.innerHTML = list.length ? list.slice().reverse().map(o => {
-            const imgHtml = (o.FeedbackFile && o.FeedbackFile.startsWith('data:image/'))
-              ? `<div class="mt-2"><img src="${o.FeedbackFile}" class="img-fluid rounded border" style="max-height:260px"></div>`
-              : (o.FeedbackFile ? `<div class="small text-muted mt-1"><i class="bi bi-paperclip"></i> มีไฟล์แนบส่งให้ทางอีเมลแล้ว</div>` : '');
+            const galleryHtml = renderFeedbackGallery(o.FeedbackFile);
             return `
               <div class="req-card">
                 <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
@@ -901,9 +1430,18 @@
                   <div class="text-end">${fBadge(o.Status)}<br><small class="text-muted">${esc(o.Tag)}${o.Reviewer ? ' · ผู้ตรวจ: ' + esc(o.Reviewer) : ''}</small></div>
                 </div>
                 ${o.Status === 'ต้องแก้ไขเพิ่มเติม' ? `
-                  <div class="alert alert-danger small mt-3 mb-2" style="white-space:pre-line"><strong>สิ่งที่ต้องแก้ไข:</strong>\n${esc(o.FeedbackText)}${imgHtml}</div>
-                  <button class="btn btn-sm btn-primary rounded-pill" onclick="resubmitForm('${esc(o.ID)}')">แก้ไขเรียบร้อยแล้ว / Resubmit for Review</button>
-                ` : ''}
+                  <div class="alert alert-danger small mt-3 mb-2" style="white-space:pre-line">
+                    <strong>สิ่งที่ต้องแก้ไข:</strong>\n${esc(o.FeedbackText)}
+                    ${galleryHtml}
+                  </div>
+                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-2">
+                    <small class="text-danger fw-semibold"><i class="bi bi-exclamation-triangle-fill me-1"></i>ห้ามนำฟอร์มไปใช้จนกว่าจะกดส่งแก้และได้รับอีเมลยืนยันผ่าน</small>
+                    <button class="btn btn-sm btn-primary rounded-pill px-3" onclick="resubmitForm('${esc(o.ID)}')">แก้ไขเรียบร้อยแล้ว / Resubmit for Review</button>
+                  </div>
+                ` : (o.Status === 'เสร็จสิ้น'
+                  ? `<div class="small text-success fw-semibold mt-2"><i class="bi bi-check-circle-fill me-1"></i>ผ่านการตรวจสอบแล้ว สามารถนำแบบฟอร์มไปใช้งานได้</div>`
+                  : `<div class="small text-muted mt-2"><i class="bi bi-hourglass-split me-1"></i>อยู่ระหว่างดำเนินการ — กรุณารออีเมลยืนยันก่อนนำแบบฟอร์มไปใช้งาน</div>`
+                )}
               </div>`;
           }).join('') : '<div class="text-center py-4 text-muted small">ไม่พบคำขอของอีเมลนี้</div>';
           try { localStorage.setItem('smstEmail', em); } catch (e) {}
@@ -913,12 +1451,12 @@
       function resubmitForm(id) {
         Swal.fire({
           title: 'ส่งกลับให้ฝ่ายทะเบียนตรวจอีกครั้ง?',
-          text: 'กรุณาแก้ไข Google Form ตามฟีดแบคให้เรียบร้อยก่อน',
+          text: 'กรุณาแก้ไข Google Form ตามฟีดแบคให้เรียบร้อยก่อนกดยืนยัน',
           icon: 'question', showCancelButton: true, confirmButtonText: 'ส่งกลับ', cancelButtonText: 'ยกเลิก', confirmButtonColor: '#a11421'
         }).then(r => {
           if (!r.isConfirmed) return;
           google.script.run.withSuccessHandler(res => {
-            if (res.success) { Swal.fire({ icon: 'success', title: 'ส่งกลับเรียบร้อย', timer: 1400, showConfirmButton: false }); lookupForms(); loadFStats(); }
+            if (res.success) { Swal.fire({ icon: 'success', title: 'ส่งกลับเรียบร้อย', text: 'กรุณารออีเมลยืนยันผลการตรวจสอบจากฝ่ายทะเบียนครับ', confirmButtonColor: '#10b981' }); lookupForms(); loadFStats(); }
             else Swal.fire('ผิดพลาด', res.message, 'error');
           }).resubmitFormReview(id, document.getElementById('ft-email').value);
         });
@@ -995,9 +1533,7 @@
       function viewFormAdminDetail(id) {
         const o = fAdminList.find(x => x.ID === id);
         if (!o) return;
-        const fbImg = (o.FeedbackFile && o.FeedbackFile.startsWith('data:image/'))
-          ? `<div class="mt-2"><img src="${o.FeedbackFile}" class="img-fluid rounded border"></div>`
-          : (o.FeedbackFile ? `<div class="small text-muted mt-1">(${esc(o.FeedbackFile)})</div>` : '');
+        const galleryHtml = renderFeedbackGallery(o.FeedbackFile);
         Swal.fire({
           title: `<span class="fs-5 fw-bold">รายละเอียดคำขอตรวจฟอร์ม</span>`,
           html: `<div class="text-start small">
@@ -1012,8 +1548,9 @@
               <div class="mt-1"><a href="${esc(o.FormLink)}" target="_blank" rel="noopener">เปิดลิงก์ Google Form</a></div>
             </div>
             ${o.Notes ? `<p class="fw-bold mb-1">หมายเหตุจากผู้ส่ง:</p><div class="bg-light p-2 rounded border mb-2">${esc(o.Notes)}</div>` : ''}
-            ${o.FeedbackText ? `<p class="fw-bold text-danger mb-1">ฟีดแบคล่าสุด:</p><div class="bg-light p-2 rounded border" style="white-space:pre-line">${esc(o.FeedbackText)}${fbImg}</div>` : ''}
+            ${o.FeedbackText ? `<p class="fw-bold text-danger mb-1">ฟีดแบคล่าสุด:</p><div class="bg-light p-2 rounded border" style="white-space:pre-line">${esc(o.FeedbackText)}${galleryHtml}</div>` : ''}
           </div>`,
+          width: 680,
           confirmButtonText: 'ปิด', confirmButtonColor: '#1e293b'
         });
       }
@@ -1021,7 +1558,7 @@
       function adminCall(fn, args, okMsg) {
         Swal.fire({ title: 'กำลังบันทึก...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
         const r = google.script.run.withSuccessHandler(res => {
-          if (res && res.success) { Swal.fire({ icon: 'success', title: okMsg, timer: 1200, showConfirmButton: false }); loadFAdmin(); }
+          if (res && res.success) { Swal.fire({ icon: 'success', title: okMsg, timer: 1200, showConfirmButton: false }); loadFAdmin(); loadHubSummary(); }
           else Swal.fire('ผิดพลาด', (res && res.message) || 'ไม่สำเร็จ', 'error');
         }).withFailureHandler(err => Swal.fire('ผิดพลาด', err.message, 'error'));
         r[fn].apply(r, args);
@@ -1050,24 +1587,52 @@
         });
       }
 
+      // อัปโหลดรูปฟีดแบคได้หลายรูปพร้อมพรีวิว
       function reviseForm(id) {
         Swal.fire({
           title: 'แจ้งให้แก้ไขเพิ่มเติม',
-          html: '<textarea id="rv-text" class="form-control mb-2" rows="4" placeholder="รายละเอียดที่ต้องแก้ไข"></textarea><input type="file" id="rv-file" class="form-control" accept="image/*,application/pdf">',
+          html: `<div class="text-start small">
+            <label class="fw-bold mb-1">รายละเอียดจุดที่ต้องปรับปรุงแก้ไข</label>
+            <textarea id="rv-text" class="form-control mb-3" rows="4" placeholder="พิมพ์รายละเอียดที่ต้องแก้ไข..."></textarea>
+            <label class="fw-bold mb-1">แนบรูปภาพฟีดแบค (เลือกได้หลายรูปพร้อมกัน)</label>
+            <input type="file" id="rv-file" class="form-control" accept="image/*,application/pdf" multiple>
+            <div id="rv-preview" class="fb-thumb-grid mt-2"></div>
+            <div id="rv-count" class="text-muted mt-1" style="font-size:0.75rem;">รองรับสูงสุด 6 รูป (ระบบจะแนบทั้งหมดเข้าอีเมลและแสดงบนหน้าเว็บ)</div>
+          </div>`,
+          width: 600,
           showCancelButton: true, confirmButtonText: 'ส่งฟีดแบค', cancelButtonText: 'ยกเลิก', confirmButtonColor: '#a11421',
+          didOpen: () => {
+            const inp = document.getElementById('rv-file');
+            const prev = document.getElementById('rv-preview');
+            const cnt = document.getElementById('rv-count');
+            inp.addEventListener('change', () => {
+              const files = Array.from(inp.files || []);
+              cnt.innerText = files.length ? `เลือกแล้ว ${files.length} ไฟล์` : 'รองรับสูงสุด 6 รูป';
+              prev.innerHTML = '';
+              files.slice(0, 6).forEach((f, idx) => {
+                if (!f.type.startsWith('image/')) return;
+                const url = URL.createObjectURL(f);
+                prev.innerHTML += `<div class="fb-thumb-item" style="width:82px;height:82px;cursor:default"><img src="${url}"><span class="fb-thumb-badge">#${idx + 1}</span></div>`;
+              });
+            });
+          },
           preConfirm: () => {
             const t = document.getElementById('rv-text').value.trim();
             if (!t) { Swal.showValidationMessage('กรุณาระบุรายละเอียดที่ต้องแก้ไข'); return false; }
-            return { t: t, f: document.getElementById('rv-file').files[0] };
+            const files = document.getElementById('rv-file').files;
+            if (files && files.length > 6) { Swal.showValidationMessage('เลือกได้สูงสุด 6 รูปครับ'); return false; }
+            return { t: t, files: files };
           }
         }).then(r => {
           if (!r.isConfirmed) return;
-          readFileData(r.value.f, data => { if (data !== null) adminCall('requestFormRevision', [id, r.value.t, data], 'ส่งฟีดแบคแล้ว'); });
+          readMultipleFilesData(r.value.files, dataList => {
+            if (dataList !== null) adminCall('requestFormRevision', [id, r.value.t, dataList], 'ส่งฟีดแบคแล้ว');
+          });
         });
       }
 
       function approveForm(id) {
-        Swal.fire({ title: 'อนุมัติแบบฟอร์มนี้?', icon: 'question', showCancelButton: true, confirmButtonText: 'อนุมัติ', cancelButtonText: 'ยกเลิก', confirmButtonColor: '#10b981' })
+        Swal.fire({ title: 'อนุมัติแบบฟอร์มนี้?', text: 'ระบบจะส่งอีเมลยืนยันให้ผู้ส่งทราบว่าผ่านการตรวจสอบแล้ว', icon: 'question', showCancelButton: true, confirmButtonText: 'อนุมัติ', cancelButtonText: 'ยกเลิก', confirmButtonColor: '#10b981' })
           .then(r => { if (r.isConfirmed) adminCall('approveFormReview', [id], 'อนุมัติแล้ว'); });
       }
 
@@ -1093,6 +1658,7 @@
             document.getElementById('ct-email').value = email;
             showPage('ctrack');
             lookupConsults();
+            loadHubSummary();
           }).withFailureHandler(err => { sendBusy(btn, false, 'ส่งคำขอปรึกษา'); Swal.fire('ผิดพลาด', err.message, 'error'); })
           .submitConsult({
             name: v('c-name'), email: email, line: v('c-line'), dept: pick('c-dept', 'c-dept-other-v'),
@@ -1187,9 +1753,7 @@
       function viewConsultDetail(id) {
         const o = cAdminList.find(x => x.ID === id);
         if (!o) return;
-        const refImg = (o.FileUrl && o.FileUrl.startsWith('data:image/'))
-          ? `<div class="mt-2"><img src="${o.FileUrl}" class="img-fluid rounded border"></div>`
-          : (o.FileUrl ? `<div class="small text-muted mt-1">(${esc(o.FileUrl)})</div>` : '');
+        const galleryHtml = renderFeedbackGallery(o.FileUrl);
         Swal.fire({
           title: `<span class="fs-5 fw-bold">รายละเอียดคำขอปรึกษา</span>`,
           html: `<div class="text-start small">
@@ -1203,7 +1767,7 @@
             </div>
             <p class="fw-bold mb-1">รายละเอียด / สิ่งที่ต้องการปรึกษา:</p>
             <div class="bg-light p-2 rounded border mb-2" style="white-space:pre-line">${esc(o.Details || '-')}</div>
-            ${refImg}
+            ${galleryHtml}
             ${o.AdminReply ? `<p class="fw-bold text-success mt-2 mb-1">บันทึกการตอบกลับล่าสุด:</p><div class="bg-light p-2 rounded border" style="white-space:pre-line">${esc(o.AdminReply)}</div>` : ''}
           </div>`,
           confirmButtonText: 'ปิด', confirmButtonColor: '#1e293b'
@@ -1213,7 +1777,7 @@
       function consultAdminCall(fn, args, okMsg) {
         Swal.fire({ title: 'กำลังบันทึก...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
         const r = google.script.run.withSuccessHandler(res => {
-          if (res && res.success) { Swal.fire({ icon: 'success', title: okMsg, timer: 1200, showConfirmButton: false }); loadCAdmin(); }
+          if (res && res.success) { Swal.fire({ icon: 'success', title: okMsg, timer: 1200, showConfirmButton: false }); loadCAdmin(); loadHubSummary(); }
           else Swal.fire('ผิดพลาด', (res && res.message) || 'ไม่สำเร็จ', 'error');
         }).withFailureHandler(err => Swal.fire('ผิดพลาด', err.message, 'error'));
         r[fn].apply(r, args);
@@ -1372,6 +1936,59 @@
         if (sh.length >= 6 && lg.includes(sh)) return true;
         return dice(a, b) >= 0.8;
       }
+
+      // กราฟโดนัทสัดส่วนสถานะคำขอ Welfare
+      function renderStatusDonut(total, p, a, w, r) {
+        const box = document.getElementById('status-donut-container');
+        if (!box) return;
+        const other = Math.max(0, total - (p + a + w + r));
+        if (total === 0) {
+          box.innerHTML = '<div class="text-center py-5 text-muted small">ยังไม่มีรายการคำขอสำหรับสร้างกราฟ</div>';
+          return;
+        }
+        const items = [
+          { label: 'รอตรวจสอบ', val: p, color: '#f59e0b' },
+          { label: 'อนุมัติ (รอรับของ)', val: a, color: '#3b82f6' },
+          { label: 'รอการส่งคืน', val: w, color: '#06b6d4' },
+          { label: 'เสร็จสิ้น/คืนสำเร็จ', val: r, color: '#10b981' }
+        ];
+        if (other > 0) items.push({ label: 'อื่นๆ / ไม่อนุมัติ', val: other, color: '#94a3b8' });
+
+        const radius = 58;
+        const circ = 2 * Math.PI * radius;
+        let offset = 0;
+        const segs = items.map(it => {
+          const len = (it.val / total) * circ;
+          const seg = `<circle cx="84" cy="84" r="${radius}" fill="transparent" stroke="${it.color}" stroke-width="20" stroke-dasharray="${len} ${circ}" stroke-dashoffset="${-offset}" />`;
+          offset += len;
+          return seg;
+        }).join('');
+
+        box.innerHTML = `
+          <div class="donut-wrap mb-3">
+            <svg viewBox="0 0 168 168" style="transform: rotate(-90deg); width:100%; height:100%;">
+              <circle cx="84" cy="84" r="${radius}" fill="transparent" stroke="#f1f5f9" stroke-width="20" />
+              ${segs}
+            </svg>
+            <div class="donut-center">
+              <div class="fw-bold fs-4 text-dark lh-1">${total}</div>
+              <div class="text-muted" style="font-size:0.72rem;">คำขอทั้งหมด</div>
+            </div>
+          </div>
+          <div class="d-flex flex-column gap-2 px-1">
+            ${items.map(it => `
+              <div class="d-flex justify-content-between align-items-center small">
+                <div class="d-flex align-items-center gap-2">
+                  <span style="width:10px;height:10px;border-radius:3px;background:${it.color};display:inline-block;"></span>
+                  <span class="text-secondary">${it.label}</span>
+                </div>
+                <div class="fw-semibold text-dark">${it.val} <span class="text-muted fw-normal">(${Math.round(it.val / total * 100)}%)</span></div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
       function renderProjectBars(recs) {
         const box = document.getElementById('status-bars-container'); if (!box) return;
         const cl = [];
@@ -1385,12 +2002,12 @@
         if (!cl.length) { box.innerHTML = '<div class="text-start py-3 text-muted small">ยังไม่มีข้อมูลคำขอในระบบ</div>'; return; }
         cl.sort((a, b) => b.n - a.n);
         const max = cl[0].n;
-        box.innerHTML = cl.slice(0, 12).map(c => {
+        box.innerHTML = cl.slice(0, 10).map(c => {
           const ns = Object.keys(c.names).sort((a, b) => c.names[b] - c.names[a]);
           return `<div class="bar-row"><div class="bar-label" title="${esc(ns.join(' / '))}">${esc(ns[0])}${ns.length > 1 ? `<div class="text-muted" style="font-size:.7rem">รวม ${ns.length} รูปแบบการเขียน</div>` : ''}</div>
-            <div class="bar-track"><div class="bar-fill" style="width:${Math.round(c.n / max * 100)}%;background-color:#3b82f6"></div></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.round(c.n / max * 100)}%"></div></div>
             <div class="bar-value">${c.n} <span class="fw-normal text-muted small ms-1">(ค้าง ${c.active})</span></div></div>`;
-        }).join('') + (cl.length > 12 ? `<div class="small text-muted mt-2">และอีก ${cl.length - 12} โครงการ</div>` : '');
+        }).join('') + (cl.length > 10 ? `<div class="small text-muted mt-2">และอีก ${cl.length - 10} โครงการ</div>` : '');
       }
 
       function showPage(pageId) {
@@ -1428,6 +2045,8 @@
       function loadAllData() {
         google.script.run.withSuccessHandler(function(data) {
           stocksList = data || [];
+          const sc = document.getElementById('kpi-stock-count');
+          if (sc) sc.innerText = `คลังพัสดุ ${stocksList.length} รายการ`;
           renderStocksTable();
           renderBorrowFormItems();
         }).withFailureHandler(function(err) {
@@ -1538,13 +2157,25 @@
           else if(st.includes('คืนสำเร็จ') || st.includes('เสร็จสิ้น')) countReturned++;
         });
 
+        const pct = v => total ? Math.round(v / total * 100) + '% ของทั้งหมด' : '0% ของทั้งหมด';
         document.getElementById('kpi-total').innerText = total;
         document.getElementById('kpi-pending').innerText = countPending;
-        document.getElementById('kpi-approved').innerText = countApproved; 
+        document.getElementById('kpi-pending-pct').innerText = pct(countPending);
+        document.getElementById('kpi-approved').innerText = countApproved;
+        document.getElementById('kpi-approved-pct').innerText = pct(countApproved);
         document.getElementById('kpi-waiting-return').innerText = countWaitingReturn;
+        document.getElementById('kpi-return-pct').innerText = pct(countWaitingReturn);
         document.getElementById('kpi-returned').innerText = countReturned;
+        document.getElementById('kpi-returned-pct').innerText = pct(countReturned);
         document.getElementById('total-req-badge').innerText = `${total} รายการ`;
 
+        // อัปเดตการ์ดบนหน้า Hub
+        const hubWTotal = document.getElementById('hub-w-total');
+        const hubWSub   = document.getElementById('hub-w-sub');
+        if (hubWTotal) hubWTotal.innerText = total;
+        if (hubWSub) hubWSub.innerText = `รอตรวจ ${countPending} · รอส่งคืน ${countWaitingReturn} · สำเร็จ ${countReturned}`;
+
+        renderStatusDonut(total, countPending, countApproved, countWaitingReturn, countReturned);
         renderProjectBars(allBorrowRecords);
 
         let statusContainer = document.getElementById('request-tracking-list');
